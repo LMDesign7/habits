@@ -560,41 +560,6 @@
   <div class="habits-list" id="habitsList"></div>
 </div>
 
-<!-- ═══════ TÂCHES (nouveau) ═══════ -->
-<div class="page" id="pageTasks">
-  <div class="header">
-    <div class="header-row">
-      <div class="brand">tâches</div>
-      <button class="settings-btn" onclick="openHub()" aria-label="Réglages">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-      </button>
-    </div>
-    <div class="date-main">Aujourd'hui</div>
-    <div class="date-secondary" id="todoSub">—</div>
-  </div>
-
-  <div class="segmented">
-    <button class="seg-btn active" id="segToday" onclick="switchSeg('today')">Aujourd'hui</button>
-    <button class="seg-btn" id="segCats" onclick="switchSeg('cats')">Catégories</button>
-  </div>
-
-  <div id="viewToday">
-    <div class="tasks-list" id="todayList"></div>
-    <div class="done-toggle" id="doneToggle" onclick="toggleDoneSection()">
-      <span class="chev">›</span><span id="doneLabel">Terminé aujourd'hui · 0</span>
-    </div>
-    <div class="done-list" id="doneList"></div>
-  </div>
-
-  <div id="viewCats" style="display:none">
-    <div class="cat-list" id="catList"></div>
-    <div class="add-cat" onclick="openCatModal()">
-      <div class="add-plus"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
-      Nouvelle catégorie
-    </div>
-  </div>
-</div>
-
 <!-- ═══════ STATS PAGE (inchangé) ═══════ -->
 <div class="page" id="pageStats">
   <div class="stats-page">
@@ -621,102 +586,20 @@
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
     Habitudes
   </button>
-  <button class="tab-btn" id="tabTasks" onclick="switchTab('tasks')">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-    <span class="tab-badge" id="tabBadge">0</span>
-    Tâches
-  </button>
   <button class="tab-btn" id="tabStats" onclick="switchTab('stats')">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
     Stats
   </button>
 </div>
 
-<button class="fab" id="fabAdd" onclick="openNewTask()" aria-label="Nouvelle tâche">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-</button>
-
-<!-- Nouvelle tâche -->
-<div class="overlay" id="newTaskOverlay">
-  <div class="modal">
-    <div class="modal-bar"></div>
-    <h2>Nouvelle tâche</h2>
-    <div class="field-group" style="margin-top:20px">
-      <label class="field-label">Quoi</label>
-      <input class="field-input big" type="text" id="ntTitle" placeholder="Relire le brief client" onkeydown="if(event.key==='Enter')saveNewTask()">
-    </div>
-    <div class="field-group">
-      <label class="field-label">Catégorie</label>
-      <div class="chips" id="ntCats"></div>
-    </div>
-    <div class="field-group">
-      <label class="field-label">Quand</label>
-      <div class="chips" style="margin-bottom:10px">
-        <div class="chip selected" id="ntWToday" onclick="pickNtWhen('today')">Aujourd'hui</div>
-        <div class="chip" id="ntWTomorrow" onclick="pickNtWhen('tomorrow')">Demain</div>
-        <div class="chip" id="ntWNone" onclick="pickNtWhen('none')">Sans date</div>
-      </div>
-      <input class="field-input" type="date" id="ntDate" style="color-scheme:dark" onchange="pickNtWhen('custom')">
-    </div>
-    <button class="save-btn" onclick="saveNewTask()">Ajouter</button>
-  </div>
-</div>
-
 <div class="sync-bar" id="syncBar"><div class="sync-dot"></div><span id="syncText"></span></div>
-
-<!-- Modal catégorie -->
-<div class="overlay" id="catOverlay">
-  <div class="modal">
-    <div class="modal-bar"></div>
-    <h2 id="catModalTitle">Nouvelle catégorie</h2>
-    <p class="modal-desc">Un nom et une couleur. C'est tout.</p>
-    <div class="field-group">
-      <label class="field-label">Nom</label>
-      <input class="field-input big" type="text" id="catNameInput" placeholder="Perso, Chaîne YouTube…" onkeydown="if(event.key==='Enter')saveCat()">
-    </div>
-    <div class="field-group">
-      <label class="field-label">Couleur</label>
-      <div class="color-picker" id="colorPicker"></div>
-    </div>
-    <button class="save-btn" onclick="saveCat()">Enregistrer</button>
-    <button class="ghost-btn danger" id="catDeleteBtn" style="display:none" onclick="deleteCat()">Supprimer la catégorie</button>
-  </div>
-</div>
-
-<!-- Modal tâche (édition) -->
-<div class="overlay" id="taskOverlay">
-  <div class="modal">
-    <div class="modal-bar"></div>
-    <h2>Modifier</h2>
-    <p class="modal-desc" id="taskModalSub"></p>
-    <div class="field-group">
-      <label class="field-label">Titre</label>
-      <input class="field-input big" type="text" id="taskTitleInput" onkeydown="if(event.key==='Enter')saveTaskEdit()">
-    </div>
-    <div class="field-group">
-      <label class="field-label">Catégorie</label>
-      <select class="hm-select" id="taskCatSelect" style="width:100%"></select>
-    </div>
-    <div class="field-group">
-      <label class="field-label">Date</label>
-      <input class="field-input" type="date" id="editDate" style="color-scheme:dark">
-      <div class="field-hint">Laisser vide = sans date (la tâche reste dans sa catégorie).</div>
-    </div>
-    <div class="field-group">
-      <label class="field-label">Nouvelle sous-tâche</label>
-      <input class="field-input big" type="text" id="subInput" placeholder="Ajouter une étape…" onkeydown="if(event.key==='Enter')addSubtaskInline()">
-    </div>
-    <button class="save-btn" onclick="saveTaskEdit()">Enregistrer</button>
-    <button class="ghost-btn danger" onclick="deleteTask()">Supprimer</button>
-  </div>
-</div>
 
 <!-- Modal sauvegarde cloud -->
 <div class="overlay" id="cloudOverlay">
   <div class="modal">
     <div class="modal-bar"></div>
     <h2>Sauvegarde</h2>
-    <p class="modal-desc">Copie distante de tes habitudes et de tes tâches. Ton téléphone n'est plus le seul endroit où elles existent.</p>
+    <p class="modal-desc">Copie distante de tes habitudes. Ton téléphone n'est plus le seul endroit où elles existent.</p>
 
     <div class="cloud-state">
       <span class="cloud-dot" id="cloudDotBig"></span>
@@ -733,7 +616,6 @@
       <div class="field-label" style="margin-top:26px">Versions précédentes</div>
       <div class="segmented" style="margin:0 0 14px">
         <button class="seg-btn active" id="histTabHabits" onclick="switchHistory('habits')">Habitudes</button>
-        <button class="seg-btn" id="histTabTodo" onclick="switchHistory('todo')">Tâches</button>
       </div>
       <div id="cloudHistory"></div>
     </div>
@@ -746,8 +628,6 @@
     <div class="field-label" style="margin-top:26px">Sauvegarde manuelle</div>
     <button class="ghost-btn" onclick="copyEverything()">Copier tout dans le presse-papier</button>
     <button class="ghost-btn" onclick="exportEverything()">Télécharger en fichier</button>
-    <button class="ghost-btn" onclick="document.getElementById('importFile').click()">Importer un fichier de tâches</button>
-    <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importTodo(this)">
     <div class="field-hint" style="margin-top:8px">Sur iPhone, préfère le presse-papier : colle ensuite dans Notes ou dans un mail. Les téléchargements sont peu fiables depuis une app installée.</div>
     <div class="field-hint" id="lastBackup" style="margin-top:10px"></div>
     <div class="field-hint" id="migrationInfo" style="margin-top:10px"></div>
@@ -830,21 +710,18 @@ function toSheetDate(d) { return `${String(d.getDate()).padStart(2,'0')}.${Strin
 function isToday(d) { const t=new Date(); return d.getDate()===t.getDate()&&d.getMonth()===t.getMonth()&&d.getFullYear()===t.getFullYear(); }
 
 // ═══════════════════════════════════════
-// NAVIGATION — 3 onglets
+// NAVIGATION — 2 onglets
 // ═══════════════════════════════════════
 function switchTab(tab) {
-  ['home','tasks','stats'].forEach(k=>{
+  ['home','stats'].forEach(k=>{
     const p = 'page'+k.charAt(0).toUpperCase()+k.slice(1);
     const t = 'tab'+k.charAt(0).toUpperCase()+k.slice(1);
     document.getElementById(p).classList.toggle('active', k===tab);
     document.getElementById(t).classList.toggle('active', k===tab);
   });
   document.querySelector('.app-scroll').scrollTop = 0;
-  // Le bouton d'ajout n'existe que là où ajouter est l'action principale.
-  document.getElementById('fabAdd').classList.toggle('visible', tab==='tasks');
   // Recalculé à chaque visite : c'est local, instantané, et toujours à jour.
   if (tab==='stats') loadStats();
-  if (tab==='tasks') renderTodo();
 }
 
 // ═══════════════════════════════════════
@@ -1095,18 +972,6 @@ function showSync(t,type='') {
 }
 
 
-/* ═══════════════════════════════════════════════════════════════
-   ███  MODULE TÂCHES  ███
-   Stockage : localStorage, clés préfixées `todo_` (aucune collision).
-   Modèle : Category → Task → Sous-tâche (1 seul niveau).
-   ═══════════════════════════════════════════════════════════════ */
-
-const CAT_COLORS = ['#57d4ff','#ff6b6b','#c77dff','#ffd93d','#8edd40','#ff9f57','#5ce1c4','#8e8e9a'];
-
-let todo = { cats: [], tasks: [] };
-let editingCatId = null, editingTaskId = null, pendingColor = CAT_COLORS[0];
-let undoTimer = null, undoTaskId = null;
-
 /* ═══════════════════════════════════════════════════════════
    VERROU D'ÉCRITURE DISTANTE
    cloud-store démarre avec baseVersion = null, et null est la valeur
@@ -1117,15 +982,14 @@ let undoTimer = null, undoTaskId = null;
    ni tant qu'un conflit est ouvert. L'écriture locale, elle, continue.
    ═══════════════════════════════════════════════════════════ */
 let cloudPushArmed = false;
-let rolloverCanPersist = false;
-const pushQueue = { habits:false, todo:false };
+const pushQueue = { habits:false };
 
 /* Depuis l'import des 596 jours, `habits_data` pèse ~90 Ko. Chaque push
    déclenche un UPDATE de 90 Ko PLUS une copie intégrale de l'ancienne
    valeur dans app_state_history (le trigger d'archive) : 180 Ko de JSONB
    à compresser par coche. On ne renvoie donc jamais deux fois la même
    charge — un rendu ou un re-clic qui ne change rien ne coûte plus rien. */
-const lastPushed = { todo:null, years:{} };
+const lastPushed = { years:{} };
 let conflictPayload = null, conflictChoice = null, conflictScope = null;
 let conflictQueue = [];
 
@@ -1152,528 +1016,13 @@ function noteYearPushed(y, data){ lastPushed.years[y] = JSON.stringify(data); }
 
 // ─── Dates ───
 function todayKey(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
-function daysBetween(a,b){ return Math.round((new Date(b+'T00:00:00') - new Date(a+'T00:00:00'))/86400000); }
-function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 
-// ─── Persistance ───
-function loadTodo(){
-  try { todo = JSON.parse(localStorage.getItem('todo_data')) || { cats:[], tasks:[] }; }
-  catch(e){ todo = { cats:[], tasks:[] }; }
-  if(!todo.cats) todo.cats = [];
-  if(!todo.tasks) todo.tasks = [];
-}
-
-/* Les catégories par défaut ne sont PAS créées au chargement.
-   Sur un nouveau téléphone, fabriquer des données locales avant
-   d'avoir interrogé le cloud provoquerait un faux conflit — ou pire,
-   écraserait le distant. On sème seulement une fois le cloud résolu. */
-function seedTodoDefaults(){
-  if(todo.cats.length || todo.tasks.length) return;
-  todo.cats = [
-    { id:uid(), name:'Perso',             color:CAT_COLORS[0], order:0 },
-    { id:uid(), name:'Chaîne YouTube',    color:CAT_COLORS[1], order:1 },
-    { id:uid(), name:'Projet de ma sœur', color:CAT_COLORS[2], order:2 },
-  ];
-  // Écriture locale seulement : pousser trois catégories vides par-dessus
-  // un vrai jeu de tâches distant est exactement ce qu'on veut éviter.
-  try { localStorage.setItem('todo_data', JSON.stringify(todo)); } catch(e){ console.error(e); }
-  renderTodo();
-}
-
-function saveTodo(){
-  let json;
-  try { todo = canon(todo); json = JSON.stringify(todo); localStorage.setItem('todo_data', json); }
-  catch(e){ console.error('écriture todo_data impossible', e); showSync('Sauvegarde impossible ✗','error'); return; }
-  if(!cloudCanPush()){ pushQueue.todo = true; return; }
-  if(json === lastPushed.todo) return;
-  lastPushed.todo = json;
-  if(window.cloudTodo) window.cloudTodo.save(todo);
-}
-
-// Remplace todo après une hydratation distante ou une restauration
-function setTodoData(d){
-  const ok = d && typeof d === 'object' && !Array.isArray(d)
-          && Array.isArray(d.tasks) && Array.isArray(d.cats);
-  if(!ok){
-    console.error('forme distante invalide (tâches)', d);
-    showSync('Données distantes illisibles ✗','error');
-    return false;
-  }
-  todo = canon(d);
-  try { localStorage.setItem('todo_data', JSON.stringify(todo)); }
-  catch(e){ console.error(e); showSync('Sauvegarde impossible ✗','error'); }
-  renderTodo();
-  return true;
-}
-
-// ─── Rollover : on ne compte pas, on calcule ───
-// scheduledFor avance au jour même ; firstScheduledFor ne bouge jamais.
-// Le "·N" est donc toujours le nombre réel de jours de retard,
-// que l'app ait été ouverte ou non. Impossible à faire dériver.
-/* Le report s'applique en mémoire dès le chargement, mais n'est PERSISTÉ
-   qu'une fois le cloud consulté. Sinon il modifie todo_data avant que
-   hydrate() ne le lise, et le premier lancement de chaque journée ouvre
-   une modale de conflit sur des données pourtant identiques. */
-function runRollover(){
-  const t = todayKey(); let changed = false;
-  todo.tasks.forEach(task=>{
-    if(!task.completedAt && task.scheduledFor && task.scheduledFor < t){
-      if(!task.firstScheduledFor) task.firstScheduledFor = task.scheduledFor;
-      task.scheduledFor = t;
-      changed = true;
-    }
-  });
-  if(changed && rolloverCanPersist) saveTodo();
-  return changed;
-}
-function rollDays(task){
-  if(!task.firstScheduledFor || !task.scheduledFor) return 0;
-  return Math.max(0, daysBetween(task.firstScheduledFor, task.scheduledFor));
-}
-
-// ─── Helpers ───
-function getCat(id){ return todo.cats.find(c=>c.id===id); }
-function getTask(id){ return todo.tasks.find(t=>t.id===id); }
-function subsOf(id){ return todo.tasks.filter(t=>t.parentId===id).sort((a,b)=>a.order-b.order); }
-/* `completedAt` est en UTC, `todayKey()` en heure locale. Comparer les deux
-   directement faisait disparaître toute tâche cochée entre minuit et 2h :
-   ni dans la liste du jour, ni dans « Terminé aujourd'hui ». Nulle part. */
-function localDayOf(iso){
-  const d = new Date(iso);
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-}
-function isDoneToday(task){ return !!task.completedAt && localDayOf(task.completedAt) === todayKey(); }
-
-function todayTasks(){
-  const t = todayKey();
-  return todo.tasks
-    .filter(x=>!x.parentId && !x.completedAt && x.scheduledFor && x.scheduledFor<=t)
-    .sort((a,b)=>a.order-b.order);
-}
-function doneTodayTasks(){
-  return todo.tasks.filter(x=>!x.parentId && isDoneToday(x)).sort((a,b)=>b.completedAt.localeCompare(a.completedAt));
-}
-
-// ─── Rendu ───
-function renderTodo(){
-  // Les vues sont reconstruites par innerHTML : sans ça, cocher une
-  // sous-tâche refermait la liste sous le doigt à chaque fois.
-  const ouverts = [...document.querySelectorAll('.subtasks.open')].map(e=>e.id);
-  runRollover(); renderTodayView(); renderCatsView(); updateTodoCounts();
-  ouverts.forEach(id=>{
-    const wrap = document.getElementById(id);
-    if(!wrap) return;
-    wrap.classList.add('open');
-    const row = document.getElementById('task-' + id.slice(5));   // subs-X-id → task-X-id
-    if(row) row.classList.add('open');
-  });
-}
-
-/* Une tâche planifiée aujourd'hui est rendue DEUX fois : dans la vue du jour
-   et dans sa catégorie. Avec un id identique, getElementById renvoyait
-   toujours la première — celle qui est masquée — donc taper la ligne visible
-   dans Catégories ne faisait rien. Chaque vue préfixe désormais ses ids. */
-function taskRowHTML(task, opts){
-  opts = opts || {};
-  const sc = opts.scope || 't';
-  const cat = getCat(task.catId);
-  const subs = subsOf(task.id);
-  const subsDone = subs.filter(s=>s.completedAt).length;
-  const roll = rollDays(task);
-  const rollCls = roll>=7 ? 'hot' : (roll>=2 ? 'warn' : '');
-  const done = !!task.completedAt;
-
-  let meta = '';
-  if(opts.showCat && cat) meta += `<span class="t-cat"><i class="cat-dot" style="background:${cat.color}"></i>${escapeHtml(cat.name)}</span>`;
-  if(subs.length) meta += `<span class="t-progress">${subsDone}/${subs.length}</span>`;
-  if(roll>0 && !done) meta += `<span class="t-roll ${rollCls}">·${roll}</span>`;
-
-  const chevron = subs.length ? `<svg class="t-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>` : '';
-
-  // Bouton "planifier aujourd'hui" — visible uniquement dans la vue Catégories
-  const scheduled = task.scheduledFor === todayKey();
-  const todayBtn = opts.showToday ? `<div class="t-today ${scheduled?'on':''}" onclick="event.stopPropagation();toggleScheduleToday('${task.id}')" title="Faire aujourd'hui">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-    </div>` : '';
-
-  return `
-  <div class="task-item${done?' done':''}" id="task-${sc}-${task.id}" data-task="${task.id}"
-       onclick="onTaskRowClick(event,'${task.id}','${sc}')">
-    <div class="t-check" role="checkbox" aria-checked="${done?'true':'false'}" aria-label="${escapeHtml(task.title)}" tabindex="0" onclick="event.stopPropagation();toggleTaskDone('${task.id}')" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();event.stopPropagation();toggleTaskDone('${task.id}')}">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#060608" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-    </div>
-    <div class="t-body">
-      <div class="t-name">${escapeHtml(task.title)}</div>
-      ${meta ? `<div class="t-meta">${meta}</div>` : ''}
-    </div>
-    ${todayBtn}${chevron}
-  </div>
-  ${subs.length ? `<div class="subtasks" id="subs-${sc}-${task.id}">${subs.map(s=>subRowHTML(s)).join('')}</div>` : ''}`;
-}
-
-function subRowHTML(s){
-  return `<div class="sub-item${s.completedAt?' done':''}" onclick="toggleTaskDone('${s.id}')">
-    <div class="s-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#060608" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-    <span class="s-name">${escapeHtml(s.title)}</span>
-    <span class="s-del" onclick="event.stopPropagation();removeTask('${s.id}')">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </span>
-  </div>`;
-}
-
-function dateLabel(k){
-  if(k === todayKey()) return "Aujourd'hui";
-  if(k === keyPlusJours(1)) return 'Demain';
-  const d = new Date(k+'T00:00:00');
-  return JOURS[d.getDay()].charAt(0).toUpperCase()+JOURS[d.getDay()].slice(1)+' '+d.getDate()+' '+MOIS[d.getMonth()];
-}
-
-function renderTodayView(){
-  const list = document.getElementById('todayList');
-  // Agenda : TOUTES les tâches datées, groupées par date croissante.
-  // Le report automatique ramène déjà le passé sur aujourd'hui.
-  const tasks = todo.tasks
-    .filter(x=>!x.parentId && !x.completedAt && x.scheduledFor)
-    .sort((a,b)=> a.scheduledFor===b.scheduledFor ? a.order-b.order : (a.scheduledFor<b.scheduledFor?-1:1));
-  if(tasks.length === 0){
-    const anyToday = doneTodayTasks().length > 0;
-    list.innerHTML = anyToday
-      ? `<div class="empty celebrate"><div class="empty-emoji">✓</div><div class="empty-title">Tout est fait</div><div class="empty-sub">Rien d'autre pour aujourd'hui.<br>Profites-en.</div></div>`
-      : `<div class="empty"><div class="empty-emoji">◦</div><div class="empty-title">Rien pour aujourd'hui</div><div class="empty-sub">Appuie sur le bouton vert pour ajouter,<br>ou pioche dans tes catégories.</div></div>`;
-  } else {
-    let html = '', cur = null;
-    tasks.forEach(task=>{
-      if(task.scheduledFor !== cur){
-        cur = task.scheduledFor;
-        html += `<div class="date-head">${dateLabel(cur)}</div>`;
-      }
-      html += taskRowHTML(task,{showCat:true, scope:'t'});
-    });
-    list.innerHTML = html;
-  }
-  const done = doneTodayTasks();
-  document.getElementById('doneLabel').textContent = `Terminé aujourd'hui · ${done.length}`;
-  document.getElementById('doneToggle').style.display = done.length ? 'flex' : 'none';
-  document.getElementById('doneList').innerHTML = done.map(t=>taskRowHTML(t,{showCat:true, scope:'d'})).join('');
-}
-
-function renderCatsView(){
-  const el = document.getElementById('catList');
-  const openIds = [...document.querySelectorAll('.cat-block.open')].map(b=>b.id.replace('cat-',''));
-  // Copie avant tri : `sort` trie en place, un simple rendu réordonnait
-  // le tableau persisté.
-  el.innerHTML = [...todo.cats].sort((a,b)=>a.order-b.order).map(c=>{
-    const tasks = todo.tasks.filter(t=>t.catId===c.id && !t.parentId && !t.completedAt).sort((a,b)=>a.order-b.order);
-    const isOpen = openIds.includes(c.id);
-    return `<div class="cat-block${isOpen?' open':''}" id="cat-${c.id}">
-      <div class="cat-row" onclick="toggleCatBlock('${c.id}')">
-        <svg class="cat-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        <i class="cat-dot-lg" style="background:${c.color}"></i>
-        <span class="cat-name">${escapeHtml(c.name)}</span>
-        <span class="cat-num">${tasks.length}</span>
-        <span class="cat-more" onclick="event.stopPropagation();openCatModal('${c.id}')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
-        </span>
-      </div>
-      <div class="cat-body">
-        ${tasks.length ? tasks.map(t=>taskRowHTML(t,{showToday:true, scope:'c'})).join('') : `<div class="empty" style="padding:20px"><div class="empty-sub">Rien dans ${escapeHtml(c.name)} pour l'instant.</div></div>`}
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function updateTodoCounts(){
-  const n = todayTasks().length;
-  // « tout est fait » seulement si quelque chose a réellement été fait.
-  document.getElementById('todoSub').textContent =
-    n>0 ? `${n} tâche${n>1?'s':''} aujourd'hui`
-        : (doneTodayTasks().length ? 'tout est fait pour aujourd\'hui' : 'rien de prévu aujourd\'hui');
-  const badge = document.getElementById('tabBadge');
-  badge.textContent = n;
-  badge.classList.toggle('visible', n>0);
-}
-
-// ─── Actions ───
-function onTaskRowClick(e, id, sc){
-  sc = sc || 't';
-  if(subsOf(id).length){
-    const el = document.getElementById(`task-${sc}-${id}`);
-    const wrap = document.getElementById(`subs-${sc}-${id}`);
-    if(el && wrap){ el.classList.toggle('open'); wrap.classList.toggle('open'); }
-  } else {
-    openTaskModal(id);
-  }
-}
-
-function toggleTaskDone(id){
-  const task = getTask(id); if(!task) return;
-  if(navigator.vibrate) navigator.vibrate(10);
-
-  if(task.completedAt){
-    task.completedAt = null; saveTodo(); renderTodo(); return;
-  }
-
-  task.completedAt = new Date().toISOString();
-  // Terminer clôt le cycle de planification : sans ça, décocher la tâche
-  // des semaines plus tard faisait repartir le compteur depuis l'origine.
-  task.firstScheduledFor = task.scheduledFor;
-  saveTodo();
-
-  // Sous-tâche : rendu immédiat, pas de glissement
-  if(task.parentId){ renderTodo(); return; }
-
-  // Tâche : coche → barré → glissement après 2,5 s, avec Annuler.
-  // La tâche peut être affichée dans plusieurs vues : on les décore toutes.
-  document.querySelectorAll(`[data-task="${id}"]`).forEach(e=>e.classList.add('done'));
-  const el = document.getElementById('task-t-'+id);
-  updateTodoCounts();
-
-  // Une coche précédente encore en délai d'annulation est entérinée
-  // immédiatement : « Annuler » ne porte que sur la dernière, et l'écran
-  // le montre au lieu de le laisser deviner.
-  if(undoTaskId && undoTaskId !== id){ renderTodo(); }
-  undoTaskId = id;
-  showUndo('Tâche terminée');
-  clearTimeout(undoTimer);
-  undoTimer = setTimeout(()=>{
-    if(el) el.classList.add('leaving');
-    setTimeout(()=>{ renderTodo(); }, 350);
-    hideUndo();
-  }, 2500);
-}
-
-function showUndo(txt){
-  clearTimeout(barTimer);
-  const b = document.getElementById('syncBar');
-  b.innerHTML = `<span>${txt}</span><button class="undo-btn" onclick="undoDone()">Annuler</button>`;
-  b.className = 'sync-bar visible';
-}
-function hideUndo(){
-  clearTimeout(barTimer);
-  const b = document.getElementById('syncBar');
-  b.classList.remove('visible');
-  barTimer = setTimeout(()=>{ b.innerHTML = '<div class="sync-dot"></div><span id="syncText"></span>'; }, 400);
-}
-function undoDone(){
-  clearTimeout(undoTimer);
-  const task = getTask(undoTaskId);
-  if(task){ task.completedAt = null; saveTodo(); }
-  undoTaskId = null; hideUndo(); renderTodo();
-}
-
-/* ─── Nouvelle tâche (bouton flottant) ───
-   L'ajout inline reste dans chaque catégorie, où le contexte donne
-   déjà la réponse. Ici on choisit explicitement — plus d'atterrissage
-   silencieux dans la première catégorie venue. */
-let ntCatId = null, ntWhen = 'today';
-
-function openNewTask(){
-  if(!todo.cats.length){ alert('Crée d\'abord une catégorie dans l\'onglet Catégories.'); return; }
-  // Pré-sélection selon le contexte : la catégorie ouverte, sinon la première.
-  const ouverte = document.querySelector('#viewCats .cat-block.open');
-  const surCats = document.getElementById('viewCats').style.display !== 'none';
-  ntCatId = (surCats && ouverte) ? ouverte.id.replace('cat-','') : todo.cats[0].id;
-  document.getElementById('ntTitle').value = '';
-  document.getElementById('ntDate').value = '';
-  renderNtCats(); pickNtWhen(surCats ? 'none' : 'today');
-  document.getElementById('newTaskOverlay').classList.add('open');
-  setTimeout(()=>document.getElementById('ntTitle').focus(), 350);
-}
-
-function renderNtCats(){
-  document.getElementById('ntCats').innerHTML = todo.cats.map(c=>
-    `<div class="chip${c.id===ntCatId?' selected':''}" onclick="pickNtCat('${c.id}')">
-       <i class="cat-dot" style="background:${c.color}"></i>${escapeHtml(c.name)}
-     </div>`).join('');
-}
-function pickNtCat(id){ ntCatId = id; renderNtCats(); }
-function keyPlusJours(n){
-  const d = new Date(); d.setDate(d.getDate()+n);
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-}
-function pickNtWhen(w){
-  ntWhen = w;
-  document.getElementById('ntWToday').classList.toggle('selected', w==='today');
-  document.getElementById('ntWTomorrow').classList.toggle('selected', w==='tomorrow');
-  document.getElementById('ntWNone').classList.toggle('selected', w==='none');
-  if(w!=='custom') document.getElementById('ntDate').value = '';
-}
-function ntResolvedDate(){
-  if(ntWhen==='today') return todayKey();
-  if(ntWhen==='tomorrow') return keyPlusJours(1);
-  if(ntWhen==='custom') return document.getElementById('ntDate').value || null;
-  return null;
-}
-
-function saveNewTask(){
-  const v = document.getElementById('ntTitle').value.trim();
-  if(!v){ document.getElementById('ntTitle').focus(); return; }
-  const dte = ntResolvedDate();
-  todo.tasks.push({
-    id:uid(), catId:ntCatId, parentId:null, title:v,
-    scheduledFor: dte, firstScheduledFor: dte,
-    completedAt:null, order:Date.now(), createdAt:new Date().toISOString()
-  });
-  saveTodo();
-  document.getElementById('newTaskOverlay').classList.remove('open');
-  renderTodo();
-  const cat = getCat(ntCatId);
-  showSync(dte ? `Prévue ${dateLabel(dte).toLowerCase()} ✓` : `Ajoutée dans ${cat?cat.name:''} ✓`, 'success');
-  if(navigator.vibrate) navigator.vibrate(10);
-}
-
-
-// Le geste porte la métadonnée : un tap sur l'icône calendrier planifie pour aujourd'hui
-function toggleScheduleToday(id){
-  const task = getTask(id); if(!task) return;
-  const t = todayKey();
-  // Ranger puis ressortir une tâche remettait le compteur à zéro… sauf que
-  // firstScheduledFor survivait : une tâche sans aucun retard s'affichait
-  // « ·147 » en rouge. Le cycle de planification remet les deux à plat ;
-  // seul le report automatique doit faire vivre le compteur.
-  if(task.scheduledFor === t){ task.scheduledFor = null; task.firstScheduledFor = null; }
-  else { task.scheduledFor = t; task.firstScheduledFor = t; }
-  saveTodo(); renderTodo();
-  const b = document.getElementById('cat-'+task.catId); if(b) b.classList.add('open');
-  if(navigator.vibrate) navigator.vibrate(8);
-}
-
-function toggleCatBlock(id){ document.getElementById('cat-'+id).classList.toggle('open'); }
-function toggleDoneSection(){
-  document.getElementById('doneToggle').classList.toggle('open');
-  document.getElementById('doneList').classList.toggle('open');
-}
-function switchSeg(s){
-  document.getElementById('viewToday').style.display = s==='today' ? 'block' : 'none';
-  document.getElementById('viewCats').style.display  = s==='cats'  ? 'block' : 'none';
-  document.getElementById('segToday').classList.toggle('active', s==='today');
-  document.getElementById('segCats').classList.toggle('active', s==='cats');
-}
-
-// ─── Modal catégorie ───
-function openCatModal(id){
-  editingCatId = id || null;
-  const c = id ? getCat(id) : null;
-  document.getElementById('catModalTitle').textContent = c ? 'Modifier la catégorie' : 'Nouvelle catégorie';
-  document.getElementById('catNameInput').value = c ? c.name : '';
-  document.getElementById('catDeleteBtn').style.display = c ? 'block' : 'none';
-  pendingColor = c ? c.color : CAT_COLORS[todo.cats.length % CAT_COLORS.length];
-  document.getElementById('colorPicker').innerHTML = CAT_COLORS.map(col=>
-    `<div class="color-swatch${col===pendingColor?' selected':''}" style="background:${col}" onclick="pickColor('${col}')"></div>`
-  ).join('');
-  document.getElementById('catOverlay').classList.add('open');
-}
-function pickColor(col){
-  pendingColor = col;
-  document.querySelectorAll('.color-swatch').forEach(s=>{
-    s.classList.toggle('selected', s.style.background === col || rgbToHex(s.style.backgroundColor) === col);
-  });
-}
-function rgbToHex(rgb){
-  const m = rgb.match(/\d+/g); if(!m) return '';
-  return '#'+m.slice(0,3).map(x=>parseInt(x).toString(16).padStart(2,'0')).join('');
-}
-function saveCat(){
-  const name = document.getElementById('catNameInput').value.trim();
-  if(!name) return;
-  if(editingCatId){
-    const c = getCat(editingCatId); c.name = name; c.color = pendingColor;
-  } else {
-    todo.cats.push({ id:uid(), name, color:pendingColor, order: todo.cats.length ? Math.max(...todo.cats.map(c=>c.order||0))+1 : 0 });
-  }
-  saveTodo(); document.getElementById('catOverlay').classList.remove('open'); renderTodo();
-}
-function deleteCat(){
-  const c = getCat(editingCatId); if(!c) return;
-  const n = todo.tasks.filter(t=>t.catId===editingCatId && !t.completedAt).length;
-  if(!confirm(`Supprimer « ${c.name} » ?${n?`\n${n} tâche${n>1?'s':''} ser${n>1?'ont':'a'} supprimée${n>1?'s':''} aussi.`:''}`)) return;
-  todo.tasks = todo.tasks.filter(t=>t.catId!==editingCatId);
-  todo.cats = todo.cats.filter(x=>x.id!==editingCatId);
-  saveTodo(); document.getElementById('catOverlay').classList.remove('open'); renderTodo();
-}
-
-// ─── Modal tâche ───
-function openTaskModal(id){
-  editingTaskId = id;
-  const t = getTask(id); if(!t) return;
-  document.getElementById('taskTitleInput').value = t.title;
-  const roll = rollDays(t);
-  document.getElementById('taskModalSub').textContent = roll>0 ? `Reportée depuis ${roll} jour${roll>1?'s':''}.` : 'Titre, catégorie, sous-tâches.';
-  const si = document.getElementById('subInput'); if(si) si.value='';
-  document.getElementById('editDate').value = t.scheduledFor || '';
-  document.getElementById('taskCatSelect').innerHTML = todo.cats.map(c=>
-    `<option value="${c.id}"${c.id===t.catId?' selected':''}>${escapeHtml(c.name)}</option>`
-  ).join('');
-  document.getElementById('taskOverlay').classList.add('open');
-}
-function saveTaskEdit(){
-  const t = getTask(editingTaskId); if(!t) return;
-  const v = document.getElementById('taskTitleInput').value.trim();
-  if(v) t.title = v;
-  t.catId = document.getElementById('taskCatSelect').value;
-  const nd = document.getElementById('editDate').value || null;
-  if(nd !== t.scheduledFor){
-    t.scheduledFor = nd;
-    t.firstScheduledFor = nd;   // nouvelle date = nouveau cycle, le ·N repart
-  }
-  saveTodo(); document.getElementById('taskOverlay').classList.remove('open'); renderTodo();
-}
-/* Remplace l'ancien prompt() système — hors DA, et peu fiable en PWA. */
-function addSubtaskInline(){
-  const t = getTask(editingTaskId); if(!t) return;
-  const inp = document.getElementById('subInput');
-  const v = (inp.value||'').trim(); if(!v) return;
-  todo.tasks.push({ id:uid(), catId:t.catId, parentId:t.id, title:v, scheduledFor:null, firstScheduledFor:null, completedAt:null, order:Date.now(), createdAt:new Date().toISOString() });
-  saveTodo(); renderTodo();
-  inp.value=''; inp.focus();               // enchaîner plusieurs étapes sans rouvrir
-  showSync('Sous-tâche ajoutée ✓','success');
-}
-function deleteTask(){
-  const t = getTask(editingTaskId); if(!t) return;
-  if(!confirm(`Supprimer « ${t.title} » ?`)) return;
-  removeTask(editingTaskId);
-  document.getElementById('taskOverlay').classList.remove('open');
-}
-function removeTask(id){
-  todo.tasks = todo.tasks.filter(t=>t.id!==id && t.parentId!==id);
-  saveTodo(); renderTodo();
-}
-
-// ─── Export / Import ───
+// ─── Réglages ───
 function openHub(){ refreshCloudUI(); document.getElementById('hubOverlay').classList.add('open'); }
 function closeHub(){ document.getElementById('hubOverlay').classList.remove('open'); }
-function exportTodo(){
-  const blob = new Blob([JSON.stringify(todo,null,2)], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `taches-${todayKey()}.json`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href), 10000);
-  localStorage.setItem('todo_last_export', new Date().toISOString());
-  showSync('Exporté ✓','success');
-}
-function importTodo(input){
-  const f = input.files[0]; if(!f) return;
-  const r = new FileReader();
-  r.onload = e => {
-    try {
-      const d = JSON.parse(e.target.result);
-      if(!d.tasks || !d.cats) throw new Error('Format invalide');
-      // Garde-fou : on refuse un import qui ferait perdre plus de la moitié des tâches
-      if(todo.tasks.length > 4 && d.tasks.length < todo.tasks.length/2){
-        if(!confirm(`Ce fichier contient ${d.tasks.length} tâches alors que tu en as ${todo.tasks.length}.\nRemplacer quand même ?`)) return;
-      }
-      todo = d; saveTodo(); renderTodo();
-      showSync('Importé ✓','success');
-    } catch(err){ showSync('Fichier invalide ✗','error'); }
-  };
-  r.readAsText(f); input.value = '';
-}
-
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 // Fermeture des overlays au clic extérieur
-['catOverlay','taskOverlay','hubOverlay'].forEach(id=>{
+['hubOverlay'].forEach(id=>{
   document.getElementById(id).addEventListener('click', e=>{
     if(e.target.id===id) document.getElementById(id).classList.remove('open');
   });
@@ -1927,7 +1276,7 @@ document.getElementById('goalsOverlay').addEventListener('click', e => {
    coup d'œil si le téléphone affiche bien la dernière version déployée,
    ou une copie en cache — ce qui a coûté une soirée de corrections à
    l'aveugle sur la nav. À incrémenter à chaque déploiement. */
-const APP_VERSION = '28.08 — 12h';
+const APP_VERSION = '24.09 — 16h';
 /* Les deux chiffres après la version mesurent le viewport réel :
    « 932/932 » = l'app occupe tout l'écran, « 873/932 » = iOS ampute
    59pt en bas (bug WebKit 301994) et la bande sous la nav vient de là.
@@ -1950,13 +1299,12 @@ console.log('Habits ' + APP_VERSION);
 
 loadHabitsData();
 loadState(); renderHeader(); renderWeek(); renderHabits(); updateProgress();
-loadTodo(); renderTodo();     // le report s'applique en mémoire, sans écrire
 
 /* Filet : uniquement si le module cloud est réellement absent (CDN
    injoignable, navigateur sans import maps). S'il est chargé mais lent,
    on l'attend — sinon le filet fait la course avec le réseau et gagne. */
 setTimeout(()=>{
-  if(window.__cloudResolved || window.cloudTodo) return;
+  if(window.__cloudResolved || window.cloudHabitYears) return;
   console.warn('module cloud absent : démarrage hors ligne');
   finishBoot(false);
 }, 4000);
@@ -1983,7 +1331,6 @@ document.addEventListener('visibilitychange', ()=>{
     dernierJourVu = maintenant;
     renderWeek();
   }
-  runRollover(); renderTodo();
 });
 
 
@@ -1995,9 +1342,6 @@ document.addEventListener('visibilitychange', ()=>{
    C'est ici seulement qu'on autorise les écritures distantes. */
 function finishBoot(hasCloud){
   window.__cloudResolved = true;
-  rolloverCanPersist = true;
-  seedTodoDefaults();
-  if(runRollover()) renderTodo();
 
   cloudPushArmed = !!hasCloud;
 
@@ -2006,12 +1350,11 @@ function finishBoot(hasCloud){
   // au moment même où l'on demande à l'utilisateur lequel garder.
   if(cloudPushArmed && !conflictPayload){
     if(pushQueue.habits) saveHabitsData();      // recompose et n'envoie que ce qui a changé
-    if(pushQueue.todo && window.cloudTodo) window.cloudTodo.save(todo);
-    pushQueue.habits = pushQueue.todo = false;
+    pushQueue.habits = false;
   }
   // En cas de conflit, la file est abandonnée : c'est applyConflictChoice
   // qui décidera de ce qui part, une fois que l'utilisateur aura tranché.
-  if(conflictPayload) pushQueue.habits = pushQueue.todo = false;
+  if(conflictPayload) pushQueue.habits = false;
 
   refreshCloudUI();
 }
@@ -2042,7 +1385,6 @@ function refreshCloudUI(){
   // On remonte toujours le pire des deux états.
   const RANG = { error:5, conflict:4, offline:3, syncing:2, idle:1, synced:0 };
   const etats = Object.values(window.cloudHabitYears || {}).map(s=>s.getState());
-  if(window.cloudTodo) etats.push(window.cloudTodo.getState());
   const st = etats.length
     ? etats.reduce((pire,e)=> (RANG[e.status]||0) >= (RANG[pire.status]||0) ? e : pire)
     : { status:'offline', user:null };
@@ -2070,23 +1412,16 @@ function refreshCloudUI(){
 
 /* ─── Conflit : on montre, on ne tranche pas ─── */
 function scopeStore(scope){
-  if(scope === 'todo') return window.cloudTodo;
   return (window.cloudHabitYears || {})[scope.replace('habits-','')];
 }
 function scopeLabel(scope){
-  return scope === 'todo' ? 'tâches' : 'habitudes ' + scope.replace('habits-','');
+  return 'habitudes ' + scope.replace('habits-','');
 }
 
 function describe(scope, d){
-  if(scope !== 'todo'){
-    const days = Object.keys(d && d.days || {}).length;
-    const coches = Object.values(d && d.days || {}).reduce((n,o)=>n+Object.values(o||{}).filter(v=>v===1).length, 0);
-    return `${days} jour${days>1?'s':''} suivi${days>1?'s':''}<br>${coches} case${coches>1?'s':''} cochée${coches>1?'s':''}`;
-  }
-  const tasks = (d && d.tasks || []).filter(t=>!t.completedAt).length;
-  const done  = (d && d.tasks || []).filter(t=>t.completedAt).length;
-  const cats  = (d && d.cats  || []).length;
-  return `${tasks} tâche${tasks>1?'s':''} en cours<br>${done} terminée${done>1?'s':''} · ${cats} catégorie${cats>1?'s':''}`;
+  const days = Object.keys(d && d.days || {}).length;
+  const coches = Object.values(d && d.days || {}).reduce((n,o)=>n+Object.values(o||{}).filter(v=>v===1).length, 0);
+  return `${days} jour${days>1?'s':''} suivi${days>1?'s':''}<br>${coches} case${coches>1?'s':''} cochée${coches>1?'s':''}`;
 }
 
 function showConflict(scope, conflict){
@@ -2096,14 +1431,13 @@ function showConflict(scope, conflict){
     const st = scopeStore(scope);
     if(st){
       st.resolveConflict('remote', conflict.remote)
-        .then(()=>{ if(scope==='todo') setTodoData(conflict.remote);
-                    else applyYearData(scope.replace('habits-',''), conflict.remote);
+        .then(()=>{ applyYearData(scope.replace('habits-',''), conflict.remote);
                     refreshCloudUI(); })
         .catch(e=>console.error(e));
     }
     return;
   }
-  // Deux conflits peuvent arriver coup sur coup (habitudes puis tâches).
+  // Deux conflits peuvent arriver coup sur coup (une année puis une autre).
   // Sans file, le second écrasait le premier et le store restait bloqué.
   if(conflictPayload){
     if(!conflictQueue.some(c=>c[0]===scope)) conflictQueue.push([scope, conflict]);
@@ -2165,12 +1499,9 @@ async function applyConflictChoice(){
   }
 
   conflictPayload = null; conflictChoice = null; conflictScope = null;
-  if(scope === 'todo') setTodoData(data);
-  else {
-    const y = scope.replace('habits-','');
-    lastPushed.years[y] = JSON.stringify(data);   // évite un renvoi immédiat
-    applyYearData(y, data);
-  }
+  const y = scope.replace('habits-','');
+  lastPushed.years[y] = JSON.stringify(data);   // évite un renvoi immédiat
+  applyYearData(y, data);
   document.getElementById('conflictOverlay').classList.remove('open');
   showSync('Version appliquée ✓','success');
 
@@ -2275,7 +1606,7 @@ function exportEverything(){
 
 // conflictOverlay volontairement absent : un conflit doit être tranché,
 // pas congédié d'un clic à côté.
-['cloudOverlay','newTaskOverlay'].forEach(id=>{
+['cloudOverlay'].forEach(id=>{
   document.getElementById(id).addEventListener('click', e=>{
     if(e.target.id===id) document.getElementById(id).classList.remove('open');
   });
@@ -2363,23 +1694,19 @@ window.cloudHabitYears = habitYearStores;
 const anneeCourante = String(new Date().getFullYear());
 const habitsStore = habitYearStores[anneeCourante] || habitYearStores[ANNEES[ANNEES.length-1]];
 
-const todoStore = proteger(createStore({
+/* Client réservé à l'authentification : connexion Google, lecture de la
+   session, et seul à rafraîchir le jeton (les stores d'années l'ont coupé).
+   Le module Tâches a été retiré le 24.09.26. Ce client ne lit et n'écrit
+   plus aucune donnée : `todo_data` reste intact, en local comme dans le
+   cloud (appId 'habits-todo'), et figure toujours dans la sauvegarde complète. */
+const authStore = createStore({
   appId: 'habits-todo',
   supabaseUrl: SUPABASE_URL,
   supabaseAnonKey: SUPABASE_ANON_KEY,
   storageKey: 'todo_data',
-  // Une catégorie SANS tâche est une donnée : l'ancienne définition
-  // (tasks seul) la déclarait « vide », donc jamais envoyée au cloud —
-  // et au relancement, « le distant fait foi » l'écrasait. Deux catégories
-  // de Lucas ont disparu comme ça. Le danger initial (les 3 catégories
-  // d'exemple écrasant le cloud) n'existe plus : le semis n'appelle
-  // jamais save() et ne tourne qu'après l'hydratation.
-  isEmpty: d => !d || ((d.tasks||[]).length === 0 && (d.cats||[]).length === 0),
-  debounceMs: 6000,
-}), 'habits-todo');
+});
 
 window.cloudHabits = habitsStore;
-window.cloudTodo   = todoStore;
 
 /* Un conflit levé par flush() (code 40001) n'était relié à rien : le store
    restait bloqué, la pastille rouge, et plus rien ne partait vers le cloud.
@@ -2399,19 +1726,17 @@ function watch(store, scope){
   });
 }
 ANNEES.forEach(y => watch(habitYearStores[y], 'habits-' + y));
-watch(todoStore, 'todo');
 
 window.cloudLogin = async () => {
-  try { await todoStore.signInWithGoogle(window.location.origin); }
+  try { await authStore.signInWithGoogle(window.location.origin); }
   catch(e){ window.showSync('Connexion impossible ✗','error'); console.error(e); }
 };
 window.cloudLogout = async () => {
   // flush AVANT signOut, sinon la dernière modification ne part jamais.
   try {
     for(const y of ANNEES) await habitYearStores[y].flush();
-    await todoStore.flush();
     for(const y of ANNEES) await habitYearStores[y].signOut();
-    await todoStore.signOut();
+    await authStore.signOut();
   } catch(e){ console.error(e); window.showSync('Déconnexion incomplète ✗','error'); }
   window.refreshCloudUI();
   window.showSync('Déconnecté','');
@@ -2424,8 +1749,6 @@ let histScope = 'habits-' + anneeCourante;
 
 window.switchHistory = (s) => {
   histScope = s;
-  document.getElementById('histTabHabits').classList.toggle('active', s!=='todo');
-  document.getElementById('histTabTodo').classList.toggle('active', s==='todo');
   window.cloudLoadHistory();
 };
 
@@ -2456,13 +1779,9 @@ window.cloudRestore = async (id, scope) => {
   if(!store) return;
   try {
     const data = await store.restore(id);
-    let ok;
-    if(scope === 'todo') ok = window.setTodoData(data);
-    else {
-      const y = scope.replace('habits-','');
-      ok = window.applyYearData(y, data);
-      if(ok) window.noteYearPushed(y, data);
-    }
+    const y = scope.replace('habits-','');
+    const ok = window.applyYearData(y, data);
+    if(ok) window.noteYearPushed(y, data);
     if(!ok) return;                       // forme invalide : rien n'a été écrit
     window.showSync('Version restaurée ✓','success');
     window.cloudLoadHistory();
@@ -2485,7 +1804,7 @@ window.buildHistoryYears = () => {
 /* ─── Démarrage : local d'abord, cloud ensuite ─── */
 (async () => {
   try {
-    const user = await todoStore.currentUser();
+    const user = await authStore.currentUser();
 
     if(user){
       // Chaque année est hydratée séparément. Sur un téléphone neuf, c'est
@@ -2495,10 +1814,6 @@ window.buildHistoryYears = () => {
         if(r.conflict) window.showConflict('habits-' + y, r.conflict);
         else if(r.applied === 'remote' && r.data) window.applyYearData(y, r.data);
       }
-
-      const t = await todoStore.hydrate();
-      if(t.conflict)                  window.showConflict('todo', t.conflict);
-      else if(t.applied === 'remote') window.setTodoData(t.data);
     }
 
     window.finishBoot(true);
