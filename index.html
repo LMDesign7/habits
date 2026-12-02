@@ -140,10 +140,12 @@
     --t-slow: 0.35s;
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
-    /* Règle commune à toutes les apps de Lucas (menu noir du bas) :
-       la pilule est à 10 px au-dessus de la barre d'accueil de l'iPhone.
-       --nav-gap sert aussi au fondu, à la marge du contenu et aux toasts. */
-    --nav-gap: calc(10px + var(--safe-bottom));
+    /* Menu noir du bas, version finale commune à toutes les apps de Lucas.
+       On ne règle que ces 3 valeurs : position, hauteur, marges. */
+    --nav-b: max(10px, calc(var(--safe-bottom) - 14px));   /* juste au-dessus de la barre d'accueil */
+    --nav-h: 56px;                                          /* hauteur de la barre */
+    --nav-x: 28px;                                          /* marge gauche/droite */
+    --nav-gap: var(--nav-b);                                /* repère des toasts au-dessus du menu */
   }
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   ::selection { background: rgba(246, 102, 42, 0.22); color: var(--ink); }
@@ -197,18 +199,27 @@
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
     padding-top: var(--safe-top);
-    padding-bottom: calc(var(--nav-gap) + 120px);
+    padding-bottom: calc(var(--nav-b) + var(--nav-h) + 40px);   /* rien ne reste caché sous le menu */
   }
   .app-scroll::-webkit-scrollbar { width: 0; }
 
-  /* Fondu de bas de page : le contenu se dissout avant d'atteindre la pilule. */
-  .app::after {
-    content: '';
-    position: absolute; left: 0; right: 0; bottom: 0;
-    height: calc(var(--nav-gap) + 116px);
-    background: linear-gradient(to bottom, rgba(207,205,201,0) 0%, rgba(207,205,201,0.92) 58%, var(--bg-bottom) 100%);
-    pointer-events: none;
-    z-index: 90;
+  /* Flou progressif sous le menu : nul en haut, léger en bas.
+     Il dépasse à peine au-dessus de la barre. Teinte = gris chaud du bas du fond. */
+  .bfade {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 140; pointer-events: none;
+    height: calc(var(--nav-b) + var(--nav-h) + 22px);
+  }
+  .bfade::before, .bfade::after { content: ""; position: absolute; inset: 0; }
+  .bfade::before {
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    -webkit-mask-image: linear-gradient(to top, #000 30%, transparent);
+            mask-image: linear-gradient(to top, #000 30%, transparent);
+  }
+  .bfade::after {
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    background: linear-gradient(to top, rgba(207,205,201,.35), rgba(207,205,201,0));
+    -webkit-mask-image: linear-gradient(to top, #000 20%, transparent 75%);
+            mask-image: linear-gradient(to top, #000 20%, transparent 75%);
   }
 
   /* Icônes : trait fin, bouts arrondis */
@@ -216,31 +227,33 @@
     stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
   }
 
-  /* ─── Menu noir du bas : pilule sombre translucide (règle commune des apps) ───
-     À 12 px des bords, 10 px au-dessus de la barre d'accueil. Pas de bouton +
-     dans Habits (aucune action « ajouter »), donc la pilule va de bord à bord.
-     L'app fait 520 px max : la pilule reste dans sa colonne sur grand écran. */
+  /* ─── Menu noir du bas (version finale, commune aux apps) ───
+     Pilule gris foncé translucide de 56 pt, juste au-dessus de la barre
+     d'accueil, marges de 28 px. Variante Habits : on GARDE le nom sous
+     l'icône, et pas de bouton + (aucune action « ajouter »), donc la barre
+     va jusqu'à la marge de droite. L'app fait 520 px max : la barre reste
+     dans sa colonne sur grand écran. */
   .tab-bar {
-    position: fixed; z-index: 150;
-    left: max(12px, calc((100vw - 520px) / 2 + 12px));
-    right: max(12px, calc((100vw - 520px) / 2 + 12px));
-    bottom: var(--nav-gap);
-    display: flex;
-    padding: 8px 6px; border-radius: 999px;
-    background: rgba(55, 53, 50, 0.5);                 /* gris très foncé translucide */
-    -webkit-backdrop-filter: blur(28px) saturate(150%); /* obligatoire : Safari ignore la version non préfixée */
-    backdrop-filter: blur(28px) saturate(150%);
+    position: fixed; z-index: 150; display: flex; align-items: center;
+    left: max(var(--nav-x), calc((100vw - 520px) / 2 + var(--nav-x)));
+    right: max(var(--nav-x), calc((100vw - 520px) / 2 + var(--nav-x)));
+    bottom: var(--nav-b); height: var(--nav-h);
+    padding: 0 4px; border-radius: 999px; border: 0;
+    background: rgba(55, 53, 50, 0.58);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);   /* obligatoire : Safari ignore la version non préfixée */
+    backdrop-filter: blur(18px) saturate(160%);
     box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2), 0 16px 30px -14px rgba(0,0,0,0.4);
   }
   .tab-btn {
-    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
-    padding: 4px 0; font-size: 12px; font-weight: 500;
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    height: calc(var(--nav-h) - 8px); padding: 0; border-radius: 999px;
+    font-family: inherit; font-size: 11px; font-weight: 500; line-height: 1; white-space: nowrap;
     color: rgba(255, 255, 255, 0.75);                   /* onglet inactif */
-    background: none; border: 0; font-family: inherit; cursor: pointer;
-    white-space: nowrap; position: relative;
-    transition: color var(--t-fast) var(--ease);
+    background: none; border: 0; cursor: pointer; position: relative;
+    transition: color var(--t-fast) var(--ease), background var(--t) var(--ease);
   }
-  .tab-btn.active { color: #FFFFFF; font-weight: 600; }  /* onglet actif : blanc, gras, jamais d'orange */
+  .tab-btn svg { width: 22px; height: 22px; }
+  .tab-btn.active { color: #FFFFFF; font-weight: 600; background: rgba(255,255,255,0.16); }  /* pastille claire, jamais d'orange */
   .tab-badge {
     position: absolute; top: 4px; left: 50%; margin-left: 8px;
     min-width: 16px; height: 16px; padding: 0 4px;
@@ -713,6 +726,7 @@
 </div><!-- /.app-scroll -->
 
 <!-- ═══════ TAB BAR ═══════ -->
+<div class="bfade" aria-hidden="true"></div>
 <nav class="tab-bar">
   <button class="tab-btn active" id="tabHome" onclick="switchTab('home')">
     <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M7.9 11.2l2.2 2.2 4.1-4.5"/></svg>
