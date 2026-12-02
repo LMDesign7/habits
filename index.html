@@ -78,9 +78,10 @@
     height: 100%; overflow: hidden;
     overscroll-behavior: none;
     -webkit-text-size-adjust: 100%;
-    /* La bande système du bug WebKit 301994 prend la couleur de fond de la
-       page : on la peint du gris chaud du bas pour qu'elle se fonde. */
-    background: var(--bg-bottom);
+    /* iOS peint la zone de la barre de statut (heure, batterie) avec la
+       couleur de fond de la page : on prend le gris clair du HAUT du dégradé,
+       sinon une démarcation foncé/clair apparaît tout en haut de l'app. */
+    background: var(--bg-top);
   }
   body {
     font-family: 'Geist', -apple-system, system-ui, sans-serif;
