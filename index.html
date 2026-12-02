@@ -140,12 +140,10 @@
     --t-slow: 0.35s;
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
-    /* Mesuré sur captures côte à côte : la nav de Mon Budget est à ~8pt du
-       bord, l'indicateur d'accueil passe par-dessus la pilule — c'est le
-       rendu voulu. La formule max(18px, env(safe-area)) donnait 34pt ici :
-       correcte selon les règles Apple, mais pas ce que Lucas veut. On fixe
-       donc la même valeur constante que le rendu réel du budget. */
-    --nav-gap: 25px;
+    /* Règle commune à toutes les apps de Lucas (menu noir du bas) :
+       la pilule est à 10 px au-dessus de la barre d'accueil de l'iPhone.
+       --nav-gap sert aussi au fondu, à la marge du contenu et aux toasts. */
+    --nav-gap: calc(10px + var(--safe-bottom));
   }
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   ::selection { background: rgba(246, 102, 42, 0.22); color: var(--ink); }
@@ -214,42 +212,35 @@
   }
 
   /* Icônes : trait fin, bouts arrondis */
-  .tab-btn svg, .settings-btn svg, .cat-row svg, .fab svg, .t-chevron, .add-plus svg {
+  .settings-btn svg, .cat-row svg, .fab svg, .t-chevron, .add-plus svg {
     stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
   }
 
-  /* ─── Barre d'onglets : pilule sombre, onglet actif blanc ─── */
+  /* ─── Menu noir du bas : pilule sombre translucide (règle commune des apps) ───
+     À 12 px des bords, 10 px au-dessus de la barre d'accueil. Pas de bouton +
+     dans Habits (aucune action « ajouter »), donc la pilule va de bord à bord.
+     L'app fait 520 px max : la pilule reste dans sa colonne sur grand écran. */
   .tab-bar {
-    position: fixed;
+    position: fixed; z-index: 150;
+    left: max(12px, calc((100vw - 520px) / 2 + 12px));
+    right: max(12px, calc((100vw - 520px) / 2 + 12px));
     bottom: var(--nav-gap);
-    left: 50%; transform: translateX(-50%);
-    width: min(420px, calc(100% - 32px));
-    display: flex; gap: 4px;
-    padding: 6px;
-    background: rgba(23, 22, 20, 0.90);
-    backdrop-filter: blur(20px) saturate(1.3);
-    -webkit-backdrop-filter: blur(20px) saturate(1.3);   /* obligatoire : Safari ignore la version non préfixée */
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius-pill);
-    box-shadow: 0 2px 4px rgba(23,22,20,0.10), 0 18px 40px -12px rgba(23,22,20,0.45);
-    z-index: 150;
+    display: flex;
+    padding: 8px 6px; border-radius: 999px;
+    background: rgba(55, 53, 50, 0.5);                 /* gris très foncé translucide */
+    -webkit-backdrop-filter: blur(28px) saturate(150%); /* obligatoire : Safari ignore la version non préfixée */
+    backdrop-filter: blur(28px) saturate(150%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2), 0 16px 30px -14px rgba(0,0,0,0.4);
   }
   .tab-btn {
-    flex: 1; display: flex; flex-direction: column; align-items: center;
-    justify-content: center; gap: 3px;
-    padding: 9px 0 8px;
-    background: transparent; border: none; border-radius: var(--radius-pill);
-    color: rgba(255, 255, 255, 0.62);
-    font-size: 11px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
-    cursor: pointer;
-    transition: color var(--t) var(--ease), background var(--t) var(--ease), box-shadow var(--t) var(--ease);
-    position: relative;
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 4px 0; font-size: 12px; font-weight: 500;
+    color: rgba(255, 255, 255, 0.75);                   /* onglet inactif */
+    background: none; border: 0; font-family: inherit; cursor: pointer;
+    white-space: nowrap; position: relative;
+    transition: color var(--t-fast) var(--ease);
   }
-  .tab-btn:hover { color: #FFFFFF; }
-  .tab-btn.active {
-    background: var(--pearl); color: var(--ink);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.18), inset 0 0 0 1px rgba(255,255,255,0.9);
-  }
+  .tab-btn.active { color: #FFFFFF; font-weight: 600; }  /* onglet actif : blanc, gras, jamais d'orange */
   .tab-badge {
     position: absolute; top: 4px; left: 50%; margin-left: 8px;
     min-width: 16px; height: 16px; padding: 0 4px;
@@ -722,16 +713,16 @@
 </div><!-- /.app-scroll -->
 
 <!-- ═══════ TAB BAR ═══════ -->
-<div class="tab-bar">
+<nav class="tab-bar">
   <button class="tab-btn active" id="tabHome" onclick="switchTab('home')">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-    Habitudes
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M7.9 11.2l2.2 2.2 4.1-4.5"/></svg>
+    <span>Habitudes</span>
   </button>
   <button class="tab-btn" id="tabStats" onclick="switchTab('stats')">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-    Stats
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18v-5.5M11 18V4.5M17 18V9"/></svg>
+    <span>Stats</span>
   </button>
-</div>
+</nav>
 
 <div class="sync-bar" id="syncBar"><div class="sync-dot"></div><span id="syncText"></span></div>
 
