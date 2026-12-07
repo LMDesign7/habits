@@ -22,204 +22,208 @@ const CLE = 'repas_data';
    ───────────────────────────────────────────── */
 const ALIMENTS = [
   // Pains, petit-déjeuner
-  ['Pain', 'pain,tartine,tranche pain,pain blanc,pain campagne,pain tradition', 270,9,55,1.5, 30,'tranche'],
-  ['Baguette', 'baguette', 270,9,55,1.5, 250,'baguette', {part:60}],
-  ['Pain complet', 'pain complet,pain cereales,pain seigle', 250,9,46,2.5, 30,'tranche'],
-  ['Pain de mie', 'pain mie', 265,8,49,4, 25,'tranche'],
-  ['Pain burger', 'pain burger,bun', 280,9,50,5, 60,'pain'],
-  ['Croissant', 'croissant', 410,8,45,21, 50,'croissant'],
-  ['Pain au chocolat', 'pain chocolat,chocolatine', 420,7.5,46,23, 65,'pain au chocolat'],
-  ['Pain aux raisins', 'pain raisin', 330,6,48,12, 90,'pièce'],
-  ['Brioche', 'brioche', 360,8,50,14, 35,'tranche'],
-  ['Biscotte', 'biscotte', 400,11,74,6, 9,'biscotte'],
-  ['Céréales', 'cereale,corn flakes,special k,chocapic,cereales petit dejeuner', 380,8,78,3, 40,'bol', {bol:50}],
-  ['Granola', 'granola,muesli', 430,10,60,15, 45,'portion', {bol:50}],
-  ['Flocons d\'avoine', 'flocon avoine,avoine,porridge', 370,13,60,7, 40,'portion', {bol:50}],
-  ['Beurre', 'beurre,beurree,beurrees,beurrer', 745,0.7,0.6,82, 10,'noisette'],
-  ['Confiture', 'confiture', 250,0.4,60,0.1, 15,'cuillère'],
-  ['Miel', 'miel', 320,0.4,80,0, 10,'cuillère'],
-  ['Pâte à tartiner', 'nutella,pate tartiner', 540,6,57,31, 15,'cuillère'],
-  ['Lait demi-écrémé', 'lait,lait demi ecreme', 46,3.3,4.8,1.6, 200,'verre'],
-  ['Lait entier', 'lait entier', 65,3.2,4.7,3.6, 200,'verre'],
-  ['Lait végétal', 'lait avoine,lait amande,lait soja,lait vegetal', 45,1,6,1.5, 200,'verre'],
-  ['Café', 'cafe,expresso,espresso,cafe noir,allonge', 2,0.1,0,0, 100,'tasse'],
-  ['Café au lait', 'cafe lait,cafe creme,latte,cappuccino,flat white', 45,2.8,4,1.8, 250,'tasse'],
-  ['Thé', 'the,tisane,infusion', 1,0,0.2,0, 250,'tasse'],
-  ['Sucre', 'sucre,morceau sucre', 400,0,100,0, 5,'morceau'],
-  ['Jus d\'orange', 'jus orange,jus fruit,jus pomme,jus', 45,0.7,10,0.1, 200,'verre'],
-  ['Smoothie', 'smoothie', 55,0.8,12,0.3, 250,'verre'],
+  ['Pain', 'pain,tartine,tranche pain,pain blanc,pain campagne,pain tradition', 276,8.2,55,1.4, 30,'tranche'],
+  ['Baguette', 'baguette', 279,8.2,56.7,1, 250,'baguette', {part:60}],
+  ['Pain complet', 'pain complet,pain cereales,pain seigle', 234,8.7,41.2,1.7, 30,'tranche'],
+  ['Pain de mie', 'pain mie', 279,7.1,50.4,4.4, 25,'tranche'],
+  ['Pain burger', 'pain burger,bun', 283,8.2,47.2,4.9, 60,'pain'],
+  ['Croissant', 'croissant', 417,6.6,46.2,22.1, 50,'croissant'],
+  ['Pain au chocolat', 'pain chocolat,chocolatine', 423,7.5,45.4,22.5, 65,'pain au chocolat'],
+  ['Pain aux raisins', 'pain raisin', 345,5.8,53.4,11.5, 90,'pièce'],
+  ['Brioche', 'brioche', 363,8.4,52.1,13, 35,'tranche'],
+  ['Biscotte', 'biscotte', 394,10,73.2,5.4, 9,'biscotte'],
+  ['Céréales', 'cereale,corn flakes,special k,chocapic,cereales petit dejeuner', 402,8,73.2,7.2, 40,'bol', {bol:50}],
+  ['Granola', 'granola,muesli', 433,8.9,63.4,14.3, 45,'portion', {bol:50}],
+  ['Flocons d\'avoine', 'flocon avoine,avoine,porridge', 378,16.9,55.7,6.9, 40,'portion', {bol:50}],
+  ['Beurre', 'beurre,beurree,beurrees,beurrer', 753,0.6,0.7,83, 10,'noisette'],
+  ['Confiture', 'confiture', 248,0.3,60.5,0.5, 15,'cuillère'],
+  ['Miel', 'miel', 331,0.7,82.1,0, 10,'cuillère'],
+  ['Pâte à tartiner', 'nutella,pate tartiner', 549,5,57.9,32.4, 15,'cuillère'],
+  ['Lait demi-écrémé', 'lait,lait demi ecreme', 47.5,3.5,5,1.6, 200,'verre'],
+  ['Lait entier', 'lait entier', 63.9,3.4,4.8,3.5, 200,'verre'],
+  ['Lait végétal', 'lait avoine,lait amande,lait soja,lait vegetal', 46.1,3.2,2.9,2, 200,'verre'],
+  ['Café', 'cafe,expresso,espresso,cafe noir,allonge', 6.5,0.3,1.2,0.2, 100,'tasse'],
+  ['Café au lait', 'cafe lait,cafe creme,latte,cappuccino,flat white', 21.5,1.4,2.3,0.8, 250,'tasse'],
+  ['Thé', 'the,tisane,infusion', 0.4,0.1,0,0, 250,'tasse'],
+  ['Sucre', 'sucre,morceau sucre', 399,0,99.7,0, 5,'morceau'],
+  ['Jus d\'orange', 'jus orange,jus fruit,jus pomme,jus', 45.4,0.6,9.6,0.1, 200,'verre'],
+  ['Smoothie', 'smoothie', 60.2,0.6,12.9,0.3, 250,'verre'],
   // Laitages
-  ['Yaourt nature', 'yaourt,yogourt,yaourt nature', 60,4,5,3, 125,'pot'],
-  ['Yaourt aux fruits', 'yaourt fruit,yaourt sucre', 95,3.5,15,2.5, 125,'pot'],
-  ['Yaourt grec', 'yaourt grec', 120,5,4,10, 150,'pot'],
-  ['Skyr', 'skyr', 60,10,4,0.2, 150,'pot'],
-  ['Fromage blanc', 'fromage blanc,faisselle', 75,7,4,3, 100,'pot', {bol:200}],
-  ['Crème dessert', 'creme dessert,danette,flan', 130,3,20,4, 125,'pot'],
+  ['Yaourt nature', 'yaourt,yogourt,yaourt nature', 50.1,3.8,4.3,1.7, 125,'pot'],
+  ['Yaourt aux fruits', 'yaourt fruit,yaourt sucre', 91.2,3.3,11.7,3.1, 125,'pot'],
+  ['Yaourt grec', 'yaourt grec', 103,3,3.7,8.2, 150,'pot'],
+  ['Skyr', 'skyr', 74.5,9.3,3.5,2.7, 150,'pot'],
+  ['Fromage blanc', 'fromage blanc,faisselle', 80,7,6.3,2.8, 100,'pot', {bol:200}],
+  ['Crème dessert', 'creme dessert,danette', 136,3.5,21.5,3.5, 125,'pot'],
   // Fruits
-  ['Pomme', 'pomme', 54,0.3,12,0.3, 150,'pomme'],
-  ['Banane', 'banane', 90,1.1,20,0.3, 120,'banane'],
-  ['Orange', 'orange', 47,0.9,9,0.2, 150,'orange'],
-  ['Clémentine', 'clementine,mandarine', 45,0.8,9,0.2, 70,'clémentine'],
-  ['Poire', 'poire', 55,0.4,12,0.2, 160,'poire'],
-  ['Kiwi', 'kiwi', 60,1,11,0.5, 75,'kiwi'],
-  ['Fraises', 'fraise', 33,0.7,6,0.3, 150,'barquette', {bol:150}],
-  ['Raisin', 'raisin,grappe', 70,0.7,16,0.2, 125,'grappe'],
-  ['Ananas', 'ananas', 52,0.5,11,0.2, 150,'portion', {tranche:80}],
-  ['Mangue', 'mangue', 65,0.8,14,0.3, 200,'mangue'],
-  ['Pêche', 'peche,nectarine,brugnon', 45,1,9,0.2, 150,'pêche'],
-  ['Abricot', 'abricot', 48,1,9,0.2, 45,'abricot'],
-  ['Fruits rouges', 'myrtille,framboise,fruit rouge,cerise', 45,0.8,9,0.3, 100,'portion', {bol:125}],
-  ['Compote', 'compote', 70,0.3,16,0.1, 100,'pot'],
-  ['Avocat', 'avocat', 205,2,1.5,20, 150,'avocat'],
-  ['Dattes', 'datte', 300,2.5,70,0.4, 8,'datte'],
+  ['Pomme', 'pomme', 54,0.3,11.6,0.3, 150,'pomme'],
+  ['Banane', 'banane', 87.6,1.1,19.7,0.5, 120,'banane'],
+  ['Orange', 'orange', 42,0.8,8,0.5, 150,'orange'],
+  ['Clémentine', 'clementine,mandarine', 45.5,0.8,9.2,0.5, 70,'clémentine'],
+  ['Poire', 'poire', 49.7,0.3,11.4,0.5, 160,'poire'],
+  ['Kiwi', 'kiwi', 60.9,0.9,11,0.6, 75,'kiwi'],
+  ['Fraises', 'fraise', 35.1,0.6,6,0.5, 150,'barquette', {bol:150}],
+  ['Raisin', 'raisin,grappe', 71,0.7,16.3,0.3, 125,'grappe'],
+  ['Ananas', 'ananas', 51.6,0.3,11.7,0.5, 150,'portion', {tranche:80}],
+  ['Mangue', 'mangue', 71.1,0.6,14.3,0.5, 200,'mangue'],
+  ['Pêche', 'peche,nectarine,brugnon', 44.4,0.7,9.7,0.5, 150,'pêche'],
+  ['Abricot', 'abricot', 44.1,0.8,9,0.5, 45,'abricot'],
+  ['Fruits rouges', 'myrtille,framboise,fruit rouge,cerise', 47.9,1.2,5.8,0.8, 100,'portion', {bol:125}],
+  ['Compote', 'compote', 107,0.3,25.8,0.2, 100,'pot'],
+  ['Avocat', 'avocat', 203,1.6,0,20.6, 150,'avocat'],
+  ['Dattes', 'datte', 287,1.8,64.7,0.3, 8,'datte'],
   // Oléagineux
-  ['Amandes', 'amande', 600,21,8,52, 30,'poignée'],
-  ['Noix', 'noix,noisette,noix pecan', 690,15,7,65, 30,'poignée'],
-  ['Noix de cajou', 'cajou,noix cajou', 590,18,27,46, 30,'poignée'],
-  ['Cacahuètes', 'cacahuete,arachide', 600,26,13,49, 30,'poignée'],
-  ['Beurre de cacahuète', 'beurre cacahuete,beurre arachide', 620,25,15,50, 15,'cuillère'],
+  ['Amandes', 'amande', 615,18.8,9.5,51.3, 30,'poignée'],
+  ['Noix', 'noix,noisette,noix pecan', 709,13.3,6.9,67.3, 30,'poignée'],
+  ['Noix de cajou', 'cajou,noix cajou', 632,15.2,26.7,49.5, 30,'poignée'],
+  ['Cacahuètes', 'cacahuete,arachide', 635,22.9,14.2,50.8, 30,'poignée'],
+  ['Beurre de cacahuète', 'beurre cacahuete,beurre arachide', 643,22.2,17.3,51.4, 15,'cuillère'],
   // Œufs, viandes, poissons
-  ['Œuf', 'oeuf,oeuf dur,oeuf plat,oeuf poche,oeuf brouille,oeuf coque', 140,12.5,0.7,9.7, 55,'œuf'],
-  ['Omelette', 'omelette', 170,11,1,13.5, 130,'omelette'],
-  ['Blanc de poulet', 'poulet,blanc poulet,escalope poulet,filet poulet,aiguillette poulet', 150,31,0,3, 150,'filet'],
-  ['Poulet rôti', 'poulet roti,cuisse poulet,pilon', 195,26,0,10, 150,'portion'],
-  ['Poulet pané', 'nugget,tender,poulet pane,cordon bleu', 260,15,17,15, 20,'pièce', {portion:120}],
-  ['Dinde', 'dinde,escalope dinde', 135,29,0,2, 120,'escalope'],
-  ['Steak haché', 'steak hache,hache,boulette', 200,24,0,12, 100,'steak'],
-  ['Steak', 'steak,boeuf,bavette,rumsteck,faux filet,roti boeuf', 170,28,0,6.5, 150,'steak'],
-  ['Entrecôte', 'entrecote,cote boeuf', 230,25,0,15, 200,'pièce'],
-  ['Porc', 'porc,cote porc,filet mignon,roti porc,echine', 210,27,0,11, 150,'portion'],
-  ['Jambon blanc', 'jambon,jambon blanc', 115,20,1,3.5, 40,'tranche'],
-  ['Jambon cru', 'jambon cru,prosciutto,serrano,jambon bayonne', 240,28,0,14, 20,'tranche'],
-  ['Lardons', 'lardon,bacon', 290,15,0.5,25, 50,'portion'],
-  ['Saucisson', 'saucisson,rosette', 410,26,2,33, 30,'portion', {tranche:6}],
-  ['Chorizo', 'chorizo', 450,24,2,38, 30,'portion', {tranche:5}],
-  ['Saucisse', 'saucisse,saucisse toulouse,chipolata', 290,15,1,25, 100,'saucisse'],
-  ['Merguez', 'merguez', 300,15,1,26, 60,'merguez'],
-  ['Saumon', 'saumon,pave saumon', 200,21,0,13, 130,'pavé'],
-  ['Saumon fumé', 'saumon fume', 180,21,0,10.5, 30,'tranche'],
-  ['Thon', 'thon,thon naturel', 115,26,0,1, 100,'boîte'],
-  ['Thon à l\'huile', 'thon huile', 190,26,0,9, 100,'boîte'],
-  ['Poisson blanc', 'poisson,cabillaud,colin,merlu,lieu,dorade,bar,filet poisson', 95,20,0,1.2, 150,'filet'],
-  ['Crevettes', 'crevette,gambas', 95,21,0,1, 100,'portion'],
-  ['Sardines', 'sardine,maquereau', 210,24,0,13, 90,'boîte'],
-  ['Poisson pané', 'poisson pane,fish stick,pane poisson', 210,13,18,9, 50,'pièce'],
-  ['Surimi', 'surimi', 105,8,15,1, 17,'bâtonnet'],
-  ['Tofu', 'tofu', 120,13,2,7, 100,'portion'],
+  ['Œuf', 'oeuf,oeuf dur,oeuf plat,oeuf poche,oeuf brouille,oeuf coque', 140,12.8,0.1,9.8, 55,'œuf'],
+  ['Omelette (œufs)', 'oeuf omelette', 194,12.9,0.1,15.7, 55,'œuf'],
+  ['Omelette', 'omelette', 179,9.6,4.8,13.2, 130,'omelette'],
+  ['Blanc de poulet', 'poulet,blanc poulet,escalope poulet,filet poulet,aiguillette poulet', 141,30.1,0,2, 150,'filet'],
+  ['Poulet rôti', 'poulet roti,cuisse poulet,pilon', 204,28.9,0,9.9, 150,'portion'],
+  ['Poulet pané', 'nugget,tender,poulet pane,cordon bleu', 250,15.6,19.4,11.6, 20,'pièce', {portion:120}],
+  ['Dinde', 'dinde,escalope dinde', 124,28.5,0,1.1, 120,'escalope'],
+  ['Steak haché', 'steak hache,hache,boulette', 239,23.6,0,16.1, 100,'steak'],
+  ['Steak', 'steak,boeuf,bavette,rumsteck,faux filet,roti boeuf', 128,27.6,0,2, 150,'steak'],
+  ['Entrecôte', 'entrecote,cote boeuf', 198,25.5,0,10.7, 200,'pièce'],
+  ['Porc', 'porc,cote porc,filet mignon,roti porc,echine', 207,29.4,0.2,9.9, 150,'portion'],
+  ['Jambon blanc', 'jambon,jambon blanc', 113,21,0.8,2.8, 40,'tranche'],
+  ['Jambon cru', 'jambon cru,prosciutto,serrano,jambon bayonne', 239,25.9,4.3,13.2, 20,'tranche'],
+  ['Lardons', 'lardon,bacon', 324,23.8,2,24.5, 50,'portion'],
+  ['Saucisson', 'saucisson,rosette', 418,24.2,5.5,33.1, 30,'portion', {tranche:6}],
+  ['Chorizo', 'chorizo', 425,23.5,1.2,36.1, 30,'portion', {tranche:5}],
+  ['Saucisse', 'saucisse,saucisse toulouse,chipolata', 286,17.4,1.2,23.4, 100,'saucisse'],
+  ['Merguez', 'merguez', 283,19.8,1.8,21.8, 60,'merguez'],
+  ['Saumon', 'saumon,pave saumon', 205,23.2,0.6,12.2, 130,'pavé'],
+  ['Saumon fumé', 'saumon fume', 184,22.2,0.1,10.5, 30,'tranche'],
+  ['Thon', 'thon,thon naturel', 143,26.8,0,3.9, 100,'boîte'],
+  ['Thon à l\'huile', 'thon huile', 206,23.3,0.8,12.2, 100,'boîte'],
+  ['Poisson blanc', 'poisson,cabillaud,colin,merlu,lieu,dorade,bar,filet poisson', 114,22,0.3,2.7, 150,'filet'],
+  ['Crevettes', 'crevette,gambas', 100,22.5,0.6,0.9, 100,'portion'],
+  ['Sardines', 'sardine,maquereau', 224,23.3,0.1,14.5, 90,'boîte'],
+  ['Poisson pané', 'poisson pane,fish stick,pane poisson', 194,11.9,13.5,10, 50,'pièce'],
+  ['Surimi', 'surimi', 117,7.5,11.8,4.3, 17,'bâtonnet'],
+  ['Tofu', 'tofu', 147,13.4,2.9,8.5, 100,'portion'],
   // Fromages
-  ['Fromage', 'fromage', 350,23,1,28, 30,'portion'],
-  ['Emmental', 'emmental,gruyere,comte,beaufort,cheddar,gouda,tomme', 400,28,0,31, 30,'portion'],
-  ['Camembert', 'camembert,brie,coulommiers', 300,20,0.5,24, 30,'portion'],
-  ['Mozzarella', 'mozzarella,burrata', 250,18,2,19, 125,'boule'],
-  ['Chèvre', 'chevre,fromage chevre', 330,20,1,27, 30,'portion'],
-  ['Feta', 'feta', 265,14,4,21, 30,'portion'],
-  ['Parmesan', 'parmesan,grana padano', 400,33,0,29, 10,'cuillère'],
-  ['Fromage râpé', 'fromage rape,rape', 380,27,0,30, 20,'poignée'],
-  ['Fromage frais', 'fromage frais,st moret,philadelphia,kiri,boursin,vache qui rit', 240,7,3,22, 30,'portion'],
+  ['Fromage', 'fromage', 324,21.1,0.7,26.3, 30,'portion'],
+  ['Emmental', 'emmental,gruyere,comte,beaufort,cheddar,gouda,tomme', 373,27.9,0,28.8, 30,'portion'],
+  ['Camembert', 'camembert,brie,coulommiers', 275,19.2,1.3,21.5, 30,'portion'],
+  ['Mozzarella', 'mozzarella,burrata', 227,16.5,0.7,17.7, 125,'boule'],
+  ['Chèvre', 'chevre,fromage chevre', 353,21.6,0,29.8, 30,'portion'],
+  ['Feta', 'feta', 273,15.4,1.2,22.6, 30,'portion'],
+  ['Parmesan', 'parmesan,grana padano', 411,31.1,1.1,31, 10,'cuillère'],
+  ['Fromage râpé', 'fromage rape,rape', 386,32,0.2,28.9, 20,'poignée'],
+  ['Fromage frais', 'fromage frais,st moret,philadelphia,kiri,boursin,vache qui rit', 225,6.3,3.3,20.7, 30,'portion'],
   // Féculents (cuits)
-  ['Pâtes', 'pate,spaghetti,penne,tagliatelle,fusilli,coquillette,macaroni,linguine', 150,5.2,30,0.9, 200,'assiette', {bol:250}, 2.4],
-  ['Riz', 'riz,riz blanc,riz basmati,riz thai', 145,3,31,0.3, 180,'assiette', {bol:200}, 2.5],
-  ['Riz complet', 'riz complet', 150,3.3,30,1.2, 180,'assiette', {bol:200}, 2.4],
-  ['Semoule', 'semoule,couscous graine', 135,4.5,27,0.6, 180,'assiette', {bol:200}, 2.6],
-  ['Quinoa', 'quinoa', 120,4.4,21,1.9, 160,'assiette', {bol:180}, 3],
-  ['Boulgour', 'boulgour,ble,ebly', 115,3.5,23,0.5, 180,'assiette', {bol:200}, 3],
-  ['Pommes de terre', 'pomme terre,patate,pdt,pomme vapeur', 85,2,18,0.1, 150,'pomme de terre'],
-  ['Patate douce', 'patate douce', 86,1.6,20,0.1, 150,'patate douce'],
-  ['Purée', 'puree', 95,2,13,4, 200,'portion'],
-  ['Frites', 'frite', 290,3.5,36,15, 150,'portion', {cornet:150}],
-  ['Potatoes', 'potatoes,pomme sautee,pomme terre sautee', 200,3,25,10, 150,'portion'],
-  ['Gnocchis', 'gnocchi', 160,4,33,0.5, 200,'assiette'],
-  ['Lentilles', 'lentille', 115,9,17,0.4, 180,'portion', null, 2.8],
-  ['Pois chiches', 'pois chiche', 140,8,19,2.6, 150,'portion'],
-  ['Haricots rouges', 'haricot rouge,haricot blanc,flageolet', 115,8,16,0.5, 150,'portion'],
-  ['Nouilles', 'nouille,udon,vermicelle', 140,4,28,1, 200,'portion', {bol:250}],
+  ['Pâtes', 'pate,spaghetti,penne,tagliatelle,fusilli,coquillette,macaroni,linguine', 167,6.1,31.4,1.1, 200,'assiette', {bol:250}, 2.18],
+  ['Riz', 'riz,riz blanc,riz basmati,riz thai', 155,3.2,33.2,0.7, 180,'assiette', {bol:200}, 2.26],
+  ['Riz complet', 'riz complet', 187,3.9,37.6,1.8, 180,'assiette', {bol:200}, 1.87],
+  ['Semoule', 'semoule,couscous graine', 164,5.8,31,0.9, 180,'assiette', {bol:200}, 2.13],
+  ['Quinoa', 'quinoa', 149,4.7,27.9,1.1, 160,'assiette', {bol:180}, 2.4],
+  ['Boulgour', 'boulgour,ble,ebly', 131,4.3,24.1,1, 180,'assiette', {bol:200}, 2.65],
+  ['Pommes de terre', 'pomme terre,patate,pdt,pomme vapeur', 94.9,2.1,17.2,1.6, 150,'pomme de terre'],
+  ['Patate douce', 'patate douce', 79.1,1.7,16.3,0.2, 150,'patate douce'],
+  ['Purée', 'puree', 96.8,2.1,13,3.7, 200,'portion'],
+  ['Frites', 'frite', 258,3.3,32.7,11.9, 150,'portion', {cornet:150}],
+  ['Potatoes', 'potatoes,pomme sautee,pomme terre sautee', 175,3.3,25.3,5.8, 150,'portion'],
+  ['Gnocchis', 'gnocchi', 178,5,34.1,2.1, 200,'assiette'],
+  ['Lentilles', 'lentille', 125,10.1,16.2,0.6, 180,'portion', null, 2.62],
+  ['Pois chiches', 'pois chiche', 148,8.3,17.7,3, 150,'portion'],
+  ['Haricots rouges', 'haricot rouge,haricot blanc,flageolet', 116,9.6,12.3,0.6, 150,'portion'],
+  ['Nouilles', 'nouille,udon,vermicelle', 140,4.8,18.8,4.3, 200,'portion', {bol:250}],
   // Plats
-  ['Pizza', 'pizza', 260,11,30,10, 400,'pizza', {part:110}],
-  ['Burger', 'burger,hamburger,cheeseburger,big mac', 250,13,24,11, 220,'burger'],
-  ['Kebab', 'kebab,doner,grec,sandwich grec', 230,11,22,11, 350,'kebab'],
+  ['Pizza', 'pizza', 234,10,27.4,8.9, 400,'pizza', {part:110}],
+  ['Burger', 'burger,hamburger,cheeseburger,big mac', 251,13.3,29.5,8.4, 220,'burger'],
+  ['Kebab', 'kebab,doner,grec,sandwich grec', 272,15,29.9,9.8, 350,'kebab'],
   ['Tacos', 'tacos', 240,10,24,12, 400,'tacos'],
-  ['Sandwich jambon-beurre', 'sandwich,jambon beurre,sandwich jambon', 270,12,35,9, 250,'sandwich'],
-  ['Sandwich poulet', 'sandwich poulet,club sandwich,sandwich thon', 230,12,28,8, 280,'sandwich'],
-  ['Croque-monsieur', 'croque monsieur,croque', 260,14,22,13, 180,'croque'],
-  ['Panini', 'panini', 260,12,30,10, 200,'panini'],
-  ['Wrap', 'wrap,burrito', 220,11,25,8, 250,'wrap'],
-  ['Sushis', 'sushi,maki,california,sashimi,california roll', 150,6,28,1.5, 30,'pièce', {portion:250, plateau:300}],
+  ['Sandwich jambon-beurre', 'sandwich,jambon beurre,sandwich jambon', 285,11.6,35.1,10.5, 250,'sandwich'],
+  ['Sandwich poulet', 'sandwich poulet,club sandwich,sandwich thon', 263,10.4,34.9,8.5, 280,'sandwich'],
+  ['Croque-monsieur', 'croque monsieur,croque', 253,10.6,26.1,11.4, 180,'croque'],
+  ['Panini', 'panini', 237,14.2,25.7,8.4, 200,'panini'],
+  ['Wrap', 'wrap,burrito', 222,9.6,23.6,9.2, 250,'wrap'],
+  ['Sushis', 'sushi,maki,california,sashimi,california roll', 171,6.7,26.9,3.7, 30,'pièce', {portion:250, plateau:300}],
   ['Poke bowl', 'poke,poke bowl,bowl', 140,8,18,4, 400,'bowl'],
-  ['Salade composée', 'salade composee,salade pate,salade riz,salade nicoise', 120,6,8,7, 300,'assiette', {bol:300}],
-  ['Salade César', 'salade cesar,cesar', 160,10,6,11, 300,'assiette', {bol:300}],
-  ['Salade verte', 'salade,salade verte,laitue,mache,roquette', 15,1.2,1.5,0.3, 50,'portion', {bol:80}],
-  ['Lasagnes', 'lasagne', 150,8,13,7, 300,'part'],
-  ['Hachis parmentier', 'hachis parmentier,parmentier', 130,7,10,7, 300,'part'],
-  ['Gratin dauphinois', 'gratin,gratin dauphinois', 140,3,12,9, 200,'part'],
-  ['Quiche', 'quiche,tarte salee,quiche lorraine', 260,9,18,17, 150,'part'],
-  ['Tartiflette', 'tartiflette,raclette plat', 200,8,12,13, 350,'assiette'],
-  ['Raclette', 'raclette', 260,14,12,17, 450,'assiette'],
-  ['Pâtes bolognaise', 'bolognaise,bolo,pate bolognaise,spaghetti bolognaise', 140,7,18,4.5, 350,'assiette'],
-  ['Pâtes carbonara', 'carbonara,pate carbonara', 190,8,20,9, 350,'assiette'],
-  ['Risotto', 'risotto', 150,4,22,5, 300,'assiette'],
-  ['Curry', 'curry,curry poulet,tikka masala,butter chicken', 140,12,6,7, 300,'portion'],
-  ['Chili con carne', 'chili,chili con carne', 110,9,8,4.5, 300,'assiette'],
-  ['Soupe', 'soupe,veloute,potage,gaspacho', 45,1.5,6,1.5, 300,'bol', {bol:300}],
+  ['Salade composée', 'salade composee,salade pate,salade riz,salade nicoise', 110,8.1,6.4,5.3, 300,'assiette', {bol:300}],
+  ['Salade César', 'salade cesar,cesar', 151,8.1,4.9,10, 300,'assiette', {bol:300}],
+  ['Salade verte', 'salade,salade verte,laitue,mache,roquette', 13.5,1,1.5,0.1, 50,'portion', {bol:80}],
+  ['Lasagnes', 'lasagne', 134,6.3,13.5,5.7, 300,'part'],
+  ['Hachis parmentier', 'hachis parmentier,parmentier', 138,6,9.4,8.2, 300,'part'],
+  ['Gratin dauphinois', 'gratin,gratin dauphinois', 113,3.4,14.5,4.2, 200,'part'],
+  ['Quiche', 'quiche,tarte salee,quiche lorraine', 269,8.4,21.5,16.4, 150,'part'],
+  ['Tartiflette', 'tartiflette,raclette plat', 161,6,13.5,8.9, 350,'assiette'],
+  ['Raclette', 'raclette', 342,23.4,0,27.5, 450,'assiette'],
+  ['Pâtes bolognaise', 'bolognaise,bolo,pate bolognaise,spaghetti bolognaise', 116,5.3,13.6,4.1, 350,'assiette'],
+  ['Pâtes carbonara', 'carbonara,pate carbonara', 161,5.9,14.2,8.7, 350,'assiette'],
+  ['Risotto', 'risotto', 120,2.7,18.4,3.8, 300,'assiette'],
+  ['Curry', 'curry,curry poulet,poulet curry,tikka masala,butter chicken,poulet tikka', 125,10.6,4.1,6.9, 300,'portion'],
+  ['Chili con carne', 'chili,chili con carne', 118,7.1,13,3.4, 300,'assiette'],
+  ['Soupe', 'soupe,veloute,potage,gaspacho', 39.5,1.4,4.8,1.4, 300,'bol', {bol:300}],
   ['Ramen', 'ramen,pho', 90,5,11,3, 500,'bol', {bol:500}],
-  ['Pad thaï', 'pad thai,nouille sautee,wok', 170,7,24,5, 350,'assiette'],
-  ['Couscous', 'couscous', 140,8,15,5, 400,'assiette'],
-  ['Paella', 'paella', 150,9,17,5, 350,'assiette'],
-  ['Blanquette', 'blanquette,boeuf bourguignon,bourguignon,pot feu,ragout', 130,12,3,7, 300,'assiette'],
-  ['Crêpe', 'crepe,galette,pancake', 220,6,28,9, 60,'crêpe'],
+  ['Pad thaï', 'pad thai,nouille sautee,wok', 140,4.8,18.8,4.3, 350,'assiette'],
+  ['Couscous', 'couscous', 130,7.5,15.6,3.9, 400,'assiette'],
+  ['Paella', 'paella', 148,7.9,17.1,4.9, 350,'assiette'],
+  ['Blanquette', 'blanquette,boeuf bourguignon,bourguignon,pot feu,ragout', 113,15.4,3.1,4, 300,'assiette'],
+  ['Bò bún', 'bo bun,bobun,bo bun boeuf,bo bun poulet', 120,7,15,3.5, 450,'bol'],
+  ['Galette complète', 'galette complete,galette jambon oeuf fromage,galette sarrasin complete', 200,11,17,10, 230,'galette'],
+  ['Crêpe', 'crepe,galette,pancake', 257,6.3,41.6,6.8, 60,'crêpe'],
   // Légumes
-  ['Brocolis', 'brocoli,chou fleur,chou', 35,3,4,0.4, 150,'portion'],
-  ['Haricots verts', 'haricot vert,haricot', 30,2,4,0.2, 150,'portion'],
-  ['Carottes', 'carotte,carotte rapee', 35,0.8,7,0.3, 100,'portion'],
-  ['Courgettes', 'courgette,aubergine', 20,1.5,2,0.3, 200,'portion'],
-  ['Tomate', 'tomate,tomate cerise', 20,0.9,3,0.2, 120,'tomate'],
-  ['Concombre', 'concombre,radis', 13,0.6,2,0.1, 150,'portion'],
-  ['Épinards', 'epinard', 30,3,1.5,0.5, 150,'portion'],
-  ['Champignons', 'champignon', 25,3,1,0.4, 100,'portion'],
-  ['Poivron', 'poivron', 30,1,5,0.3, 150,'poivron'],
-  ['Ratatouille', 'ratatouille', 60,1.2,5,4, 200,'portion'],
-  ['Légumes', 'legume,poelee legume,legume vapeur,crudite', 50,2,6,2, 200,'portion'],
-  ['Maïs', 'mais', 110,3,19,1.5, 100,'portion'],
-  ['Petits pois', 'petit pois', 80,5,10,0.4, 150,'portion'],
-  ['Oignon', 'oignon,echalote', 40,1,8,0.1, 50,'oignon'],
+  ['Brocolis', 'brocoli,chou fleur,chou', 30,3.2,1.8,0.6, 150,'portion'],
+  ['Haricots verts', 'haricot vert,haricot', 29.4,2,3,0.2, 150,'portion'],
+  ['Carottes', 'carotte,carotte rapee', 33,0.4,6.2,0.2, 100,'portion'],
+  ['Courgettes', 'courgette,aubergine', 15.5,0.9,1.4,0.4, 200,'portion'],
+  ['Tomate', 'tomate,tomate cerise', 19.2,0.6,3.7,0.5, 120,'tomate'],
+  ['Concombre', 'concombre,radis', 16.8,0.7,2.9,0.1, 150,'portion'],
+  ['Épinards', 'epinard', 19.6,3.2,0.3,0.1, 150,'portion'],
+  ['Champignons', 'champignon', 28.7,2.2,3,0.5, 100,'portion'],
+  ['Poivron', 'poivron', 33,1.1,5.4,0.3, 150,'poivron'],
+  ['Ratatouille', 'ratatouille', 57.1,1.2,5,3.2, 200,'portion'],
+  ['Légumes', 'legume,poelee legume,legume vapeur,crudite', 28.7,1.7,3.7,0.3, 200,'portion'],
+  ['Maïs', 'mais', 105,2.7,18.3,1.7, 100,'portion'],
+  ['Petits pois', 'petit pois', 61.4,5.8,4.7,0.9, 150,'portion'],
+  ['Oignon', 'oignon,echalote', 34.6,1.3,6.2,0.2, 50,'oignon'],
   // Sauces, matières grasses
-  ['Huile', 'huile,huile olive,huile tournesol', 900,0,0,100, 10,'cuillère'],
-  ['Vinaigrette', 'vinaigrette,sauce salade', 450,0.2,3,48, 15,'cuillère'],
-  ['Mayonnaise', 'mayonnaise,mayo,sauce algerienne,samourai,sauce blanche,sauce burger', 680,1.3,3,73, 15,'cuillère'],
-  ['Ketchup', 'ketchup,sauce barbecue,bbq', 110,1.2,25,0.2, 15,'cuillère'],
-  ['Sauce tomate', 'sauce tomate,coulis tomate', 50,1.6,7,1.5, 100,'portion'],
-  ['Crème fraîche', 'creme fraiche,creme', 300,2.5,3,30, 30,'cuillère'],
-  ['Pesto', 'pesto', 450,5,5,45, 20,'cuillère'],
-  ['Sauce soja', 'sauce soja,soja', 60,8,6,0.5, 10,'cuillère'],
-  ['Houmous', 'houmous,hummus', 280,8,14,21, 30,'cuillère'],
+  ['Huile', 'huile,huile olive,huile tournesol', 899,0.3,0,99.9, 10,'cuillère'],
+  ['Vinaigrette', 'vinaigrette,sauce salade', 475,0.6,2.9,51, 15,'cuillère'],
+  ['Mayonnaise', 'mayonnaise,mayo,sauce algerienne,samourai,sauce blanche,sauce burger', 692,1.3,3.4,74.5, 15,'cuillère'],
+  ['Ketchup', 'ketchup,sauce barbecue,bbq', 108,1.2,23.7,0.2, 15,'cuillère'],
+  ['Sauce tomate', 'sauce tomate,coulis tomate', 78.8,1.5,7.7,4.2, 100,'portion'],
+  ['Crème fraîche', 'creme fraiche,creme', 285,2.3,1.4,29.9, 30,'cuillère'],
+  ['Pesto', 'pesto', 370,3.9,6.6,35.4, 20,'cuillère'],
+  ['Sauce soja', 'sauce soja,soja', 39.9,7.3,1.7,0.5, 10,'cuillère'],
+  ['Houmous', 'houmous,hummus', 258,8.1,9,19.9, 30,'cuillère'],
   // Sucré, snacks
-  ['Chocolat noir', 'chocolat noir,chocolat', 550,8,30,42, 10,'carré'],
-  ['Chocolat au lait', 'chocolat lait', 540,7,57,31, 10,'carré'],
-  ['Gâteau', 'gateau,cake,brownie,fondant', 400,5,50,20, 80,'part'],
-  ['Cookie', 'cookie', 480,6,62,23, 25,'cookie'],
-  ['Biscuits', 'biscuit,petit beurre,gateau sec,prince,bn', 470,7,68,19, 10,'biscuit'],
-  ['Barre chocolatée', 'barre chocolatee,snickers,mars,twix,kinder bueno,bounty,kitkat', 500,7,57,26, 45,'barre'],
-  ['Barre de céréales', 'barre cereale', 400,6,70,10, 25,'barre'],
+  ['Chocolat noir', 'chocolat noir,chocolat', 591,10.4,26.9,46.3, 10,'carré'],
+  ['Chocolat au lait', 'chocolat lait', 550,7.5,58.9,30.8, 10,'carré'],
+  ['Gâteau', 'gateau,cake,brownie,fondant', 410,5.5,51.8,19.6, 80,'part'],
+  ['Cookie', 'cookie', 507,6.8,57,27.1, 25,'cookie'],
+  ['Biscuits', 'biscuit,petit beurre,gateau sec,prince,bn', 433,7.8,67.8,13.8, 10,'biscuit'],
+  ['Barre chocolatée', 'barre chocolatee,snickers,mars,twix,kinder bueno,bounty,kitkat', 492,5.6,61.4,24.1, 45,'barre'],
+  ['Barre de céréales', 'barre cereale', 382,7.1,79.5,3.2, 25,'barre'],
   ['Barre protéinée', 'barre proteinee,barre proteine', 360,33,35,12, 55,'barre'],
   ['Whey', 'whey,proteine,shaker,shake proteine', 380,75,8,6, 30,'dose'],
-  ['Chips', 'chip', 540,6,50,34, 30,'poignée', {sachet:45, paquet:45}],
-  ['Glace', 'glace,sorbet,magnum,cornet glace', 200,3.5,24,10, 60,'boule'],
-  ['Tarte', 'tarte,tarte pomme,tarte fruit', 280,4,35,14, 120,'part'],
-  ['Viennoiserie sucrée', 'donut,beignet,chausson pomme', 400,6,48,20, 80,'pièce'],
-  ['Madeleine', 'madeleine,financier', 450,6,55,23, 25,'madeleine'],
-  ['Muffin', 'muffin', 400,5,50,20, 90,'muffin'],
-  ['Tiramisu', 'tiramisu,mousse chocolat,creme brulee', 280,6,30,15, 100,'portion'],
-  ['Bonbons', 'bonbon,haribo', 340,4,80,0.5, 30,'poignée', {sachet:100}],
-  ['Pop-corn', 'pop corn,popcorn', 480,8,60,22, 50,'portion'],
+  ['Chips', 'chip', 532,6,51,32.7, 30,'poignée', {sachet:45, paquet:45}],
+  ['Glace', 'glace,sorbet,magnum,cornet glace', 171,2.8,25,6.5, 60,'boule'],
+  ['Tarte', 'tarte,tarte pomme,tarte fruit', 205,2.9,30,7.7, 120,'part'],
+  ['Viennoiserie sucrée', 'donut,beignet,chausson pomme', 404,7.3,39.4,23.7, 80,'pièce'],
+  ['Madeleine', 'madeleine,financier', 441,5.6,55.3,21.6, 25,'madeleine'],
+  ['Muffin', 'muffin', 444,5.6,52.5,23, 90,'muffin'],
+  ['Flan pâtissier', 'flan patissier,flan parisien,flan', 211,4,33.2,6.9, 100,'part'],
+  ['Tiramisu', 'tiramisu,mousse chocolat,creme brulee', 242,4.3,30.2,9.8, 100,'portion'],
+  ['Bonbons', 'bonbon,haribo', 378,0.5,89.9,1.9, 30,'poignée', {sachet:100}],
+  ['Pop-corn', 'pop corn,popcorn', 477,8.3,50.2,24.6, 50,'portion'],
   // Boissons
   ['Eau', 'eau,eau gazeuse,perrier', 0,0,0,0, 250,'verre'],
-  ['Soda', 'soda,coca,coca cola,pepsi,fanta,sprite,orangina,oasis', 42,0,10.6,0, 330,'canette'],
-  ['Soda zéro', 'coca zero,zero,light,coca light,pepsi max', 0.5,0,0,0, 330,'canette'],
-  ['Ice tea', 'ice tea,the glace', 28,0,7,0, 330,'canette'],
-  ['Boisson énergisante', 'red bull,monster,energy drink', 45,0,11,0, 250,'canette'],
-  ['Bière', 'biere,pinte,blonde', 43,0.4,3.5,0, 250,'demi', {pinte:500}],
-  ['Vin', 'vin,vin rouge,vin blanc,rose,champagne', 82,0.1,0.3,0, 125,'verre'],
-  ['Alcool fort', 'whisky,vodka,rhum,gin,tequila,pastis', 230,0,0,0, 40,'verre'],
-  ['Cocktail', 'cocktail,mojito,spritz,pina colada', 150,0,15,0, 200,'verre'],
+  ['Soda', 'soda,coca,coca cola,pepsi,fanta,sprite,orangina,oasis', 40.1,0,10,0, 330,'canette'],
+  ['Soda zéro', 'coca zero,zero,light,coca light,pepsi max', 1,0,0.3,0, 330,'canette'],
+  ['Ice tea', 'ice tea,the glace', 21.1,0,5.3,0, 330,'canette'],
+  ['Boisson énergisante', 'red bull,monster,energy drink', 40.9,0.1,10.2,0, 250,'canette'],
+  ['Bière', 'biere,pinte,blonde', 39,0.4,3.1,0, 250,'demi', {pinte:500, verre:250, bouteille:330}],
+  ['Vin', 'vin,vin rouge,vin blanc,rose,champagne', 76.7,0.2,1,0.3, 125,'verre', {verre:125, bouteille:750}],
+  ['Alcool fort', 'whisky,vodka,rhum,gin,tequila,pastis', 252,0,0.1,0, 40,'verre', {verre:40}],
+  ['Cocktail', 'cocktail,mojito,spritz,pina colada', 121,0,7.7,2.2, 200,'verre'],
 ];
 
 /* Unités : masse/volume en grammes, puis contenants génériques. */
@@ -231,6 +235,8 @@ const CONTENANTS = {
   piece:null, barquette:150, boite:100, cornet:150, plateau:300, pinte:500, paquet:45,
   filet:null, pave:null, dose:30, barre:null, bouteille:500,
 };
+const NOMS_CONTENANTS = { poignee:'poignée', carre:'carré', piece:'pièce', boite:'boîte' };
+const SEULS = { pinte:'Bière', demi:'Bière', canette:'Soda' };
 const NOMBRES = { un:1, une:1, deux:2, trois:3, quatre:4, cinq:5, six:6, sept:7, huit:8, neuf:9, dix:10, douze:12, demi:0.5, demie:0.5, moitie:0.5, quart:0.25, quelques:3, plusieurs:3 };
 const MOTS_VIDES = new Set(['de','d','du','des','la','le','les','l','au','aux','a','en','sur','mon','ma','mes','un','une','peu','gros','grosse','grand','grande','petit','petite','bon','bonne','bien','fait','faite','maison','tres','vers','environ','plat','avec','x']);
 
@@ -257,6 +263,64 @@ function cleLabel(s){ return jetons(s).filter(t=>!MOTS_VIDES.has(t)).join(' '); 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 const fmt = n => Math.round(n).toLocaleString('fr-FR');
 const fmt1 = n => (Math.round(n*10)/10).toLocaleString('fr-FR');
+
+/* ─────────────────────────────────────────────
+   TABLE CIQUAL COMPLÈTE (ciqual.js, ~3 300 aliments)
+   Utilisée quand un mot n'est pas dans la liste ci-dessus.
+   La liste ci-dessus reste prioritaire : elle connaît les portions.
+   ───────────────────────────────────────────── */
+const DESCRIPTEURS = new Set(['cuit','cuite','cru','crue','grille','grillee','roti','rotie','poele','poelee','vapeur','frit','frite_','nature','chaud','chaude','froid','froide','bio','leger','legere','maison','fait','faite','sale','salee','frais','fraiche','entier','entiere','complet','complete','petit','petite','gros','grosse','grand','grande','surgele','surgelee','moyen','moyenne','boite','reste','restaurant','resto','midi','soir','matin']);
+const CRU_SENSIBLE = /^(02(02|03)|03|04(0[1-8]))/;
+let CQ = null;
+function indexCiqual(){
+  if(CQ) return CQ;
+  const src = window.CIQUAL || [];
+  const net = s => jetons(s).filter(t => !MOTS_VIDES.has(t));
+  CQ = src.map(r => {
+    const nom = r[0], tete = nom.split(',')[0];
+    return { r, t:new Set(net(nom)), h:new Set(net(tete)), n:net(nom).length,
+      moyen:/aliment moyen/.test(nom),
+      cuit:/\b(cuit|cuite|cuits|cuites|grill|r[oô]ti|po[eê]l|bouilli|frit|appertis)/i.test(nom),
+      cru:/\bcru(e|s|es)?\b/i.test(nom) };
+  });
+  return CQ;
+}
+function chercherCiqual(q, cru, exigerTete, strict){
+  if(!q.length) return null;
+  let best = null, bs = -Infinity;
+  for(const e of indexCiqual()){
+    if(!q.every(t => e.t.has(t))) continue;
+    const tete = q.every(t => e.h.has(t));
+    if(exigerTete && !tete) continue;
+    if(strict && e.n - q.length > 1 && !e.moyen) continue;
+    let sc = (tete ? 6 : 0) + (e.moyen ? 3 : 0) - e.n * 0.35;
+    if(CRU_SENSIBLE.test(e.r[5])){
+      if(cru) sc += e.cru ? 3 : -3;
+      else { if(e.cru && !e.cuit) sc -= 4; if(e.cuit) sc += 1; }
+    }
+    if(sc > bs){ bs = sc; best = e; }
+  }
+  return best;
+}
+const PORTION_GROUPE = {
+  '0101':250,'0102':300,'0103':300,'0104':150,'0105':200,'0106':100,
+  '0201':150,'0202':200,'0203':180,'0204':130,'0205':30,
+  '0301':180,'0302':40,'0303':30,'0304':40,'0305':60,
+  '0401':130,'0402':130,'0403':40,'0404':100,'0405':130,'0406':130,'0407':100,'0408':100,'0409':50,'0410':55,
+  '0501':200,'0502':125,'0503':30,'0504':20,'0601':250,'0602':250,
+  '0701':10,'0702':20,'0703':25,'0704':15,'0705':60,'0706':30,'0707':40,'0708':25,'0709':100,
+  '0801':70,'0802':70,'0803':100,'0901':10,'0902':10,'0903':10,'0904':5,'0905':10,
+  '1001':20,'1002':20,'1003':50,'1004':2,'1005':2,'1006':5,'1007':10,'1008':100,'1009':50,'1010':30,
+};
+function versAliment(e){
+  const [nom, k,p,g,l, grp] = e.r;
+  let portion = PORTION_GROUPE[grp] || 100;
+  if(/^Pizza/.test(nom)) portion = 350;
+  if(grp === '0603') portion = k > 150 ? 40 : k > 60 ? 125 : 250;   // alcool fort / vin / bière
+  const label = nom.replace(/\s*\(aliment moyen\)/,'').replace(/,\s*préemballée?s?/,'').replace(/,\s*rayon (frais|ambiant)/,'');
+  return { label, per100:[k,p,g,l], portion, unite:'portion', unites:{}, cru:1,
+           liquide: /^(0501|0601|0602|0603)$/.test(grp), ciqual:true };
+}
 
 /* Index : pour chaque alias, sa suite de jetons (mots vides retirés). */
 function indexer(entree){
@@ -400,7 +464,11 @@ function estimerMorceau(brut){
     .replace(/(\d)\s*x\b/g,'$1 ').replace(/\bx\s*(\d)/g,'$1 ')
     .replace(/(\d)([a-z])/g,'$1 $2')
     .replace(/c\.?\s?a\.?\s?s\b|cuilleres? a soupe/g,'cs')
-    .replace(/c\.?\s?a\.?\s?c\b|cuilleres? a cafe/g,'cc');
+    .replace(/c\.?\s?a\.?\s?c\b|cuilleres? a cafe/g,'cc')
+    // « pizza 4 fromages » : le 4 n'est pas une quantité
+    .replace(/\b(3|4|5|trois|quatre|cinq) (fromages?|epices|saisons|quarts)\b/g,' $2')
+    // « omelette de 3 œufs » = 3 œufs cuits avec un peu de beurre
+    .replace(/\bomelettes? (de |a |aux |avec )?(\d+|deux|trois|quatre|cinq) oeufs?\b/g,'$2 oeufs omelette');
   const tokBruts = s.replace(/[^a-z0-9/.,]+/g,' ').trim().split(' ').filter(Boolean);
 
   // Quantité et unité
@@ -427,8 +495,32 @@ function estimerMorceau(brut){
   const cru = /\b(crue?s?|secs?|seches?)\b/.test(s);
 
   const tok = jetons(s).filter(t=>!/^\d/.test(t) && !(t in NOMBRES) && !(t in UNITES_G) && !(t in UNITES_CUILLERE) && !(t in CONTENANTS)
-    && !MOTS_VIDES.has(t) && !['cru','crue','sec','seche','cuillere','soupe'].includes(t));
-  let { trouves } = trouver(tok, indexPerso().concat(INDEX));
+    && !MOTS_VIDES.has(t) && !['cru','crue','sec','seche','cuillere'].includes(t));
+  let { trouves, reste } = trouver(tok, indexPerso().concat(INDEX));
+  // Rien dans la liste courante : on cherche dans la table Ciqual complète.
+  const utiles = reste.filter(t => t.length >= 3 && !DESCRIPTEURS.has(t));
+  // Un contenant seul : « une pinte », « une canette »
+  if(!trouves.length && !utiles.length && contenant && contenant.nom && SEULS[contenant.nom]){
+    const a = INDEX.find(x => x.label === SEULS[contenant.nom]);
+    if(a) trouves = [{ a, pos:0 }];
+  }
+  if(!trouves.length && utiles.length){
+    let e = chercherCiqual(utiles, cru, false);
+    // Plusieurs mots sans résultat exact : on réessaie avec le premier nom.
+    if(!e && utiles.length > 1) e = chercherCiqual([utiles[0]], cru, true);
+    if(e) trouves = [{ a: versAliment(e), pos: 0 }];
+  } else if(trouves.length && (utiles.length || trouves.length > 1) && trouves.every(x => !x.a.perso)){
+    // « croque madame », « flan pâtissier » : un plat plus précis existe dans Ciqual
+    // avec TOUS les mots dans son nom → il remplace l'aliment générique.
+    const tous = tok.filter(t => t.length >= 3 && !DESCRIPTEURS.has(t));
+    const precis = chercherCiqual(tous, cru, true, true);
+    if(precis) trouves = [{ a: versAliment(precis), pos: 0 }];
+    else {
+      // « tartine de rillettes » : le pain est connu, les rillettes viennent de Ciqual.
+      const e = utiles.length ? chercherCiqual(utiles, cru, true) : null;
+      if(e) trouves.push({ a: versAliment(e), pos: 99 });
+    }
+  }
   // Un sandwich, un burger… contient déjà son pain : on ne le compte pas deux fois.
   if(trouves.some(x => COMPLETS.has(x.a.label))) trouves = trouves.filter(x => !PAINS.has(x.a.label));
   const nb = n == null ? 1 : n;
@@ -450,17 +542,18 @@ function estimerMorceau(brut){
     if(i === 0 && grammes != null) g = grammes;
     else if(i === 0 && contenant){
       const parUnite = contenant.g != null ? contenant.g
-        : (a.unites[contenant.nom] || CONTENANTS[contenant.nom] || a.portion);
+        : (a.unites[contenant.nom] || (sing(sansAccents(a.unite)) === contenant.nom ? a.portion : CONTENANTS[contenant.nom]) || a.portion);
       g = nb * parUnite * taille;
     } else g = nb * a.portion * (i === 0 ? taille : 1);
     const k = (cru && a.cru > 1 && i === 0) ? a.cru : 1;
     vals = a.per100.map(v => v * g / 100 * k);
-    const unite = contenant && contenant.nom && i === 0 ? contenant.nom : a.unite;
-    const liquide = LIQUIDES.has(a.unite) || (volume && i === 0);
+    const unite = contenant && contenant.nom && i === 0 ? (NOMS_CONTENANTS[contenant.nom] || contenant.nom) : a.unite;
+    const liquide = LIQUIDES.has(a.unite) || a.liquide || (volume && i === 0);
     detail = (grammes != null && i === 0) || (contenant && contenant.g != null && i === 0)
       ? `${fmt(g)} ${liquide ? 'ml' : 'g'}`
       : `${fmt1(nb)} ${unite}${nb > 1 && !/s$/.test(unite) ? 's' : ''} · ${fmt(g)} ${liquide ? 'ml' : 'g'}`;
     if(cru && a.cru > 1 && i === 0) detail += ' cru';
+    if(a.ciqual) detail += ' · Ciqual';
     const cle = a.perso ? a.cle : (trouves.length > 1 ? cleLabel(a.label) : (cleTexte(brut) || cleLabel(a.label)));
     return { label:a.label, cle, n:nb, gram:g, parGramme: grammes != null && i === 0, perso:!!a.perso,
              kcal:vals[0], p:vals[1], glu:vals[2], l:vals[3], detail };
