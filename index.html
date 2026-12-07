@@ -662,6 +662,170 @@
   .conflict-card.picked { border-color: var(--accent); background: rgba(255,255,255,0.85); box-shadow: 0 0 0 3px rgba(246,102,42,0.15); }
   .conflict-title { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; display: flex; justify-content: space-between; }
   .conflict-meta { font-size: 12.5px; color: var(--text-mid); line-height: 1.6; }
+
+  /* ═══ REPAS ═══ */
+  .rp-page { padding-bottom: 8px; }
+  .rp-page .segmented { margin: 4px 16px 14px; }
+  .rp-card {
+    margin: 0 16px 14px; padding: 20px;
+    background: var(--glass); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-edge); border-radius: var(--radius); box-shadow: var(--shadow-soft);
+  }
+  .rp-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 17px; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 14px; }
+  .rp-head-num { font-size: 13.5px; font-weight: 600; color: var(--text-mid); letter-spacing: 0; }
+  .rp-mini-label { font-size: 12px; font-weight: 600; color: var(--text-mid); margin: 14px 2px 8px; }
+
+  /* Résumé du jour : l'anneau porte l'orange, rien d'autre */
+  .rp-sum-top { display: flex; align-items: center; gap: 22px; }
+  .rp-ring { position: relative; width: 112px; height: 112px; flex-shrink: 0; }
+  .rp-ring svg { transform: rotate(-90deg); overflow: visible; }
+  .rp-ring-bg { fill: none; stroke: rgba(23,22,20,0.08); stroke-width: 8; }
+  .rp-ring-fill { fill: none; stroke: url(#rpGrad); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset var(--t-slow) var(--ease); filter: drop-shadow(0 3px 6px rgba(226,64,15,0.28)); }
+  .rp-ring-fill.over { stroke: var(--red); filter: none; }
+  .rp-ring-txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .rp-ring-num { font-size: 27px; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); line-height: 1; }
+  .rp-ring-lab { font-size: 11.5px; color: var(--text-mid); margin-top: 4px; }
+  .rp-sum-side { flex: 1; min-width: 0; }
+  .rp-kv { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 6px 0; font-size: 13.5px; color: var(--text-mid); }
+  .rp-kv + .rp-kv { border-top: 1px solid var(--line); }
+  .rp-kv b { font-weight: 600; color: var(--ink); font-size: 14.5px; letter-spacing: -0.015em; white-space: nowrap; }
+  .rp-kv-unit { justify-content: flex-end; font-size: 11px; color: var(--text-dim); padding: 2px 0 0; border-top: 0 !important; }
+  .rp-macros { display: flex; gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .rp-macro { flex: 1; min-width: 0; }
+  .rp-macro-name { font-size: 12px; font-weight: 500; color: var(--text-mid); }
+  .rp-macro-val { font-size: 12px; color: var(--text-dim); margin: 3px 0 7px; white-space: nowrap; }
+  .rp-macro-val b { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+  .rp-macro-bar { height: 5px; border-radius: 3px; background: rgba(23,22,20,0.07); overflow: hidden; }
+  .rp-macro-bar div { height: 100%; border-radius: 3px; background: #8E8A83; transition: width var(--t-slow) var(--ease); }
+  .rp-macro.key .rp-macro-bar div { background: var(--ink); }
+
+  /* Saisie */
+  .rp-chips { display: flex; gap: 6px; overflow-x: auto; margin: 0 -4px 12px; padding: 0 4px; scrollbar-width: none; }
+  #rpMoments .rp-chip, #rpEditMoments .rp-chip { flex: 1 1 0; padding: 8px 4px; text-align: center; }
+  .rp-chips::-webkit-scrollbar { display: none; }
+  .rp-chip {
+    flex-shrink: 0; padding: 8px 13px; border-radius: var(--radius-pill); cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 500; color: var(--text-mid);
+    background: rgba(255,255,255,0.45); border: 1px solid rgba(255,255,255,0.8);
+    transition: background var(--t) var(--ease), color var(--t) var(--ease), transform var(--t-fast) var(--ease);
+  }
+  .rp-chip:active { transform: scale(0.96); }
+  .rp-chip.on { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+  .rp-input {
+    width: 100%; min-height: 84px; resize: none; display: block;
+    padding: 14px 16px; border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.75); border: 1px solid var(--line-strong);
+    font-family: inherit; font-size: 16px; line-height: 1.45; color: var(--ink); outline: none;
+    transition: border-color var(--t), box-shadow var(--t);
+  }
+  .rp-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(246,102,42,0.15); }
+  .rp-input::placeholder { color: var(--text-dim); }
+  .rp-apercu:not(:empty) { margin-top: 10px; }
+  .rp-item { display: flex; align-items: center; gap: 10px; padding: 10px 2px; }
+  .rp-item + .rp-item { border-top: 1px solid var(--line); }
+  .rp-item-body { flex: 1; min-width: 0; }
+  .rp-item-name { font-size: 14.5px; font-weight: 500; color: var(--ink); letter-spacing: -0.015em; display: flex; align-items: center; gap: 6px; }
+  .rp-item-sub { font-size: 12px; color: var(--text-mid); margin-top: 2px; }
+  .rp-item.unknown .rp-item-sub { color: #8A5A1C; }
+  .rp-tag { font-size: 10.5px; font-weight: 600; color: var(--text-mid); background: rgba(23,22,20,0.06); padding: 2px 7px; border-radius: var(--radius-pill); }
+  .rp-num { display: flex; align-items: center; gap: 4px; flex-shrink: 0; font-size: 11.5px; color: var(--text-mid); }
+  .rp-num input {
+    width: 64px; padding: 7px 6px; text-align: right; border-radius: 12px;
+    background: rgba(255,255,255,0.8); border: 1px solid var(--line-strong);
+    font-family: inherit; font-size: 16px; font-weight: 600; color: var(--ink); outline: none;
+    -moz-appearance: textfield;
+  }
+  .rp-num.sm input { width: 46px; }
+  .rp-num input::-webkit-outer-spin-button, .rp-num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .rp-num input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(246,102,42,0.15); }
+  .rp-item.unknown .rp-num input { border-color: rgba(138,90,28,0.45); }
+  .rp-apercu-tot { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 2px 0; margin-top: 2px; border-top: 1px solid var(--line-strong); font-size: 13px; color: var(--text-mid); }
+  .rp-apercu-tot b { color: var(--ink); font-weight: 600; font-size: 14px; }
+  #rpAjouter:disabled { opacity: 0.45; }
+  .rp-recents-row { display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 2px 20px 4px; scrollbar-width: none; }
+  .rp-recents-row::-webkit-scrollbar { display: none; }
+  .rp-recent {
+    flex-shrink: 0; max-width: 220px; display: flex; align-items: center; gap: 8px;
+    padding: 9px 13px; border-radius: var(--radius-pill); cursor: pointer;
+    background: var(--pearl); border: 1px solid rgba(255,255,255,0.9); box-shadow: var(--pearl-shadow);
+    font-family: inherit; font-size: 13px; color: var(--ink);
+    transition: transform var(--t-fast) var(--ease);
+  }
+  .rp-recent:active { transform: scale(0.96); }
+  .rp-recent span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  .rp-recent b { font-weight: 600; color: var(--text-mid); font-size: 12px; }
+
+  /* Journal */
+  .rp-group + .rp-group { margin-top: 10px; }
+  .rp-group-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--text-mid); padding: 2px 4px 6px; }
+  .rp-meal {
+    width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
+    padding: 11px 12px; margin: 0 -8px; width: calc(100% + 16px); border-radius: 20px;
+    background: none; border: 0; cursor: pointer; font-family: inherit; color: inherit;
+    transition: background var(--t) var(--ease), transform var(--t-fast) var(--ease);
+  }
+  .rp-meal:hover { background: rgba(255,255,255,0.45); }
+  .rp-meal:active { transform: scale(0.985); }
+  .rp-meal-body { flex: 1; min-width: 0; }
+  .rp-meal-txt { font-size: 15px; font-weight: 500; color: var(--ink); letter-spacing: -0.015em; overflow-wrap: anywhere; }
+  .rp-meal-sub { font-size: 12px; color: var(--text-mid); margin-top: 3px; }
+  .rp-meal-kcal { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; flex-shrink: 0; }
+  .rp-empty { font-size: 13.5px; color: var(--text-mid); text-align: center; line-height: 1.55; padding: 10px 8px; }
+  .rp-sport-row { display: flex; align-items: center; gap: 12px; padding: 8px 0 12px; }
+  .rp-sport-row > div:first-child { flex: 1; min-width: 0; }
+  .rp-x { width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(23,22,20,0.06); color: var(--text-mid); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+  .rp-x:active { transform: scale(0.92); }
+  .rp-add-sport { margin-top: 0; }
+
+  /* Bilan */
+  .rp-verdict { font-size: 26px; font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; color: var(--ink); margin: -4px 0 14px; }
+  .rp-verdict.ko { color: var(--red); }
+  .rp-verdict.vide { color: var(--text-dim); }
+  .rp-lines { list-style: none; }
+  .rp-lines li { position: relative; padding: 7px 0 7px 16px; font-size: 14px; line-height: 1.5; color: var(--text-mid); }
+  .rp-lines li::before { content: ''; position: absolute; left: 2px; top: 15px; width: 5px; height: 5px; border-radius: 50%; background: var(--check-border); }
+  .rp-split { display: flex; gap: 3px; height: 10px; border-radius: 5px; overflow: hidden; margin-bottom: 8px; }
+  .rp-split-seg { min-width: 4px; }
+  .rp-split-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--text-mid); margin-bottom: 10px; }
+  .rp-split-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+  .s0 { background: #CFCBC4; } .s1 { background: #8E8A83; } .s2 { background: #B3AFA8; } .s3 { background: var(--ink); }
+  .rp-nav { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; background: var(--pearl); border: 1px solid rgba(255,255,255,0.9); box-shadow: var(--pearl-shadow); color: var(--ink); flex-shrink: 0; }
+  .rp-nav:disabled { opacity: 0.35; pointer-events: none; }
+  .rp-week-title { flex: 1; text-align: center; }
+  .rp-bars { display: flex; gap: 6px; height: 150px; }
+  .rp-bar-col { flex: 1; display: flex; flex-direction: column; gap: 7px; background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+  .rp-bar-col:disabled { cursor: default; opacity: 0.5; }
+  .rp-bar-area { position: relative; flex: 1; border-radius: 10px; background: rgba(23,22,20,0.04); overflow: hidden; }
+  .rp-bar { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 10px 10px 0 0; transition: height var(--t-slow) var(--ease); }
+  .rp-bar.ok { background: var(--ink); }
+  .rp-bar.ko { background: var(--red); }
+  .rp-bar.live { background: repeating-linear-gradient(135deg, #6E6A63 0 4px, #8E8A83 4px 8px); }
+  .rp-bar-goal { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed rgba(23,22,20,0.35); z-index: 1; }
+  .rp-bar-lab { font-size: 11px; font-weight: 500; color: var(--text-mid); text-align: center; }
+  .rp-bar-col.sel .rp-bar-lab { color: var(--ink); font-weight: 700; }
+  .rp-bar-col.sel .rp-bar-area { box-shadow: inset 0 0 0 1.5px rgba(23,22,20,0.25); }
+  .rp-bars-legend { display: flex; justify-content: flex-end; gap: 12px; font-size: 11px; color: var(--text-mid); margin: 10px 0 4px; }
+  .rp-bars-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+  .rp-bars-legend i.ok { background: var(--ink); } .rp-bars-legend i.ko { background: var(--red); }
+  .rp-bars-legend i.goal { width: 12px; height: 0; border-top: 1.5px dashed rgba(23,22,20,0.45); border-radius: 0; vertical-align: 2px; }
+  .rp-week-stats { display: flex; gap: 10px; margin: 14px 0 6px; padding: 14px 8px; background: rgba(255,255,255,0.5); border-radius: 22px; border: 1px solid rgba(255,255,255,0.8); }
+  .rp-stat { flex: 1; text-align: center; }
+  .rp-stat-num { font-size: 21px; font-weight: 600; letter-spacing: -0.035em; color: var(--ink); }
+  .rp-stat-lab { font-size: 11.5px; color: var(--text-mid); margin-top: 2px; }
+  .rp-top-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 2px; font-size: 13.5px; color: var(--ink); }
+  .rp-top-row + .rp-top-row { border-top: 1px solid var(--line); }
+  .rp-top-row span:last-child { color: var(--text-mid); white-space: nowrap; }
+
+  /* Modales Repas */
+  .rp-row2 { display: flex; gap: 10px; }
+  .rp-row2 > .field-group { flex: 1; min-width: 0; }
+  .rp-calc { padding: 6px 16px; margin: 4px 0 20px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); border-radius: 20px; }
+  .rp-big-kcal { text-align: center; padding: 8px 0 18px; }
+  .rp-big-kcal b { font-size: 40px; font-weight: 500; letter-spacing: -0.04em; color: var(--ink); }
+  .rp-big-kcal span { display: block; font-size: 13px; color: var(--text-mid); margin-top: 2px; }
+  .rp-edit-txt { font-size: 14.5px; color: var(--text-mid); margin: -2px 0 16px; overflow-wrap: anywhere; }
+  .rp-edit-tot { display: flex; justify-content: space-between; padding: 12px 2px; border-top: 1px solid var(--line-strong); font-size: 14px; font-weight: 600; margin-top: 4px; }
+  .modal .segmented { margin: 0; }
 </style>
 </head>
 <body>
@@ -705,6 +869,49 @@
   <div class="habits-list" id="habitsList"></div>
 </div>
 
+<!-- ═══════ REPAS ═══════ -->
+<div class="page rp-page" id="pageRepas">
+  <div class="header">
+    <div class="header-row">
+      <div class="brand">repas</div>
+      <button class="settings-btn" onclick="Repas.ouvrirProfil()" aria-label="Objectif et profil">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="date-main" id="rpDateMain"></div>
+    <div class="date-secondary" id="rpDateSec"></div>
+  </div>
+  <div class="week-nav" id="rpWeek"></div>
+  <div class="segmented">
+    <button class="seg-btn active" id="rpSegJournal" onclick="Repas.changerVue('journal')">Journal</button>
+    <button class="seg-btn" id="rpSegBilan" onclick="Repas.changerVue('bilan')">Bilan</button>
+  </div>
+
+  <div id="rpJournal">
+    <div class="rp-card" id="rpResume"></div>
+
+    <div class="rp-card">
+      <div class="rp-card-head"><span>Ajouter</span></div>
+      <div class="rp-chips" id="rpMoments"></div>
+      <textarea class="rp-input" id="rpTexte" rows="3" oninput="Repas.onSaisie()"
+        placeholder="2 œufs, une tartine beurrée, un café"
+        autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+      <div class="rp-apercu" id="rpApercu"></div>
+      <button class="save-btn" id="rpAjouter" onclick="Repas.ajouter()" disabled>Ajouter au journal</button>
+      <div id="rpRecents"></div>
+    </div>
+
+    <div class="rp-card">
+      <div class="rp-card-head"><span>Journal</span></div>
+      <div id="rpListe"></div>
+    </div>
+
+    <div class="rp-card" id="rpSport"></div>
+  </div>
+
+  <div id="rpBilan" style="display:none"></div>
+</div>
+
 <!-- ═══════ STATS PAGE (inchangé) ═══════ -->
 <div class="page" id="pageStats">
   <div class="stats-page">
@@ -731,6 +938,10 @@
   <button class="tab-btn active" id="tabHome" onclick="switchTab('home')">
     <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M7.9 11.2l2.2 2.2 4.1-4.5"/></svg>
     <span>Habitudes</span>
+  </button>
+  <button class="tab-btn" id="tabRepas" onclick="switchTab('repas')">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5v5.2a2 2 0 0 0 4 0V3.5M8.5 3.5v15M15.5 18.5v-15c-1.9.7-3 2.9-3 5.6v3.4h3"/></svg>
+    <span>Repas</span>
   </button>
   <button class="tab-btn" id="tabStats" onclick="switchTab('stats')">
     <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18v-5.5M11 18V4.5M17 18V9"/></svg>
@@ -762,6 +973,7 @@
       <div class="field-label" style="margin-top:26px">Versions précédentes</div>
       <div class="segmented" style="margin:0 0 14px">
         <button class="seg-btn active" id="histTabHabits" onclick="switchHistory('habits')">Habitudes</button>
+        <button class="seg-btn" id="histTabRepas" onclick="switchHistory('repas')">Repas</button>
       </div>
       <div id="cloudHistory"></div>
     </div>
@@ -802,6 +1014,10 @@
         <span style="font-size:17px">🎯</span><span class="cat-name">Objectifs</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
+      <div class="cat-row" onclick="closeHub();Repas.ouvrirProfil()">
+        <span style="font-size:17px">🍽️</span><span class="cat-name">Objectif repas</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
       <div class="cat-row" onclick="closeHub();openCloud()">
         <span style="font-size:17px">☁️</span><span class="cat-name">Sauvegarde <span class="cloud-dot" id="cloudDotHub"></span></span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -818,6 +1034,62 @@
     <p class="modal-desc">Définis le taux de réussite à atteindre pour chaque habitude.</p>
     <div class="goals-list" id="goalsList"></div>
     <button class="save-btn" onclick="saveGoals()">Enregistrer</button>
+  </div>
+</div>
+
+<!-- Repas : modifier un repas -->
+<div class="overlay" id="repasEditOverlay">
+  <div class="modal">
+    <div class="modal-bar"></div>
+    <h2>Modifier le repas</h2>
+    <p class="rp-edit-txt" id="rpEditTexte"></p>
+    <div class="rp-chips" id="rpEditMoments"></div>
+    <div id="rpEditItems"></div>
+    <div class="rp-edit-tot"><span>Total</span><span id="rpEditTotal"></span></div>
+    <button class="save-btn" onclick="Repas.enregistrerEdition()">Enregistrer</button>
+    <button class="ghost-btn" onclick="Repas.dupliquerAujourdhui()">Remanger aujourd'hui</button>
+    <button class="ghost-btn danger" onclick="Repas.supprimerRepas()">Supprimer</button>
+  </div>
+</div>
+
+<!-- Repas : séance de sport -->
+<div class="overlay" id="repasSportOverlay">
+  <div class="modal">
+    <div class="modal-bar"></div>
+    <h2>Séance</h2>
+    <p class="modal-desc">Les calories dépensées s'ajoutent à ton budget du jour.</p>
+    <div class="field-label">Activité</div>
+    <div class="rp-chips" id="rpSportTypes" style="flex-wrap:wrap"></div>
+    <div class="field-label" style="margin-top:6px">Durée</div>
+    <div class="rp-chips" id="rpSportDurees"></div>
+    <div class="rp-big-kcal"><b id="rpSportKcal">0</b><span>kcal dépensées, environ</span></div>
+    <button class="save-btn" onclick="Repas.ajouterSport()">Ajouter la séance</button>
+  </div>
+</div>
+
+<!-- Repas : profil et objectif -->
+<div class="overlay" id="repasProfilOverlay">
+  <div class="modal">
+    <div class="modal-bar"></div>
+    <h2>Objectif</h2>
+    <p class="modal-desc">Ta dépense est calculée avec la formule de Mifflin-St Jeor. Mets à jour ton poids de temps en temps : l'objectif suit.</p>
+    <div class="field-group"><div class="segmented" id="rpPSexe"></div></div>
+    <div class="rp-row2">
+      <div class="field-group"><label class="field-label" for="rpPTaille">Taille (cm)</label><input class="field-input" id="rpPTaille" type="number" inputmode="numeric" oninput="Repas.profilMaj()"></div>
+      <div class="field-group"><label class="field-label" for="rpPPoids">Poids (kg)</label><input class="field-input" id="rpPPoids" type="number" inputmode="decimal" step="0.1" oninput="Repas.profilMaj()"></div>
+    </div>
+    <div class="field-group"><label class="field-label" for="rpPNaissance">Date de naissance</label><input class="field-input" id="rpPNaissance" type="date" oninput="Repas.profilMaj()"></div>
+    <div class="field-group"><div class="field-label">Activité hors sport</div><div class="segmented" id="rpPActivite"></div></div>
+    <div class="rp-calc" id="rpPCalcul"></div>
+    <div class="field-label">Rythme par semaine</div>
+    <div class="rp-chips" id="rpPRythmes"></div>
+    <div class="rp-row2">
+      <div class="field-group"><label class="field-label" for="rpPObjectif">Objectif (kcal / jour)</label><input class="field-input" id="rpPObjectif" type="number" inputmode="numeric" oninput="Repas.profilMaj()"></div>
+      <div class="field-group"><label class="field-label" for="rpPProteines">Protéines (g / jour)</label><input class="field-input" id="rpPProteines" type="number" inputmode="numeric" oninput="Repas.profilMaj()"></div>
+    </div>
+    <button class="save-btn" onclick="Repas.enregistrerProfil()">Enregistrer</button>
+    <div class="field-hint" id="rpPPerso" style="margin-top:22px"></div>
+    <button class="ghost-btn" onclick="Repas.oublierPerso()">Oublier les aliments mémorisés</button>
   </div>
 </div>
 
@@ -856,10 +1128,10 @@ function toSheetDate(d) { return `${String(d.getDate()).padStart(2,'0')}.${Strin
 function isToday(d) { const t=new Date(); return d.getDate()===t.getDate()&&d.getMonth()===t.getMonth()&&d.getFullYear()===t.getFullYear(); }
 
 // ═══════════════════════════════════════
-// NAVIGATION — 2 onglets
+// NAVIGATION — 3 onglets
 // ═══════════════════════════════════════
 function switchTab(tab) {
-  ['home','stats'].forEach(k=>{
+  ['home','repas','stats'].forEach(k=>{
     const p = 'page'+k.charAt(0).toUpperCase()+k.slice(1);
     const t = 'tab'+k.charAt(0).toUpperCase()+k.slice(1);
     document.getElementById(p).classList.toggle('active', k===tab);
@@ -868,6 +1140,7 @@ function switchTab(tab) {
   document.querySelector('.app-scroll').scrollTop = 0;
   // Recalculé à chaque visite : c'est local, instantané, et toujours à jour.
   if (tab==='stats') loadStats();
+  if (tab==='repas' && window.Repas) Repas.render();
 }
 
 // ═══════════════════════════════════════
@@ -1128,7 +1401,7 @@ function showSync(t,type='') {
    ni tant qu'un conflit est ouvert. L'écriture locale, elle, continue.
    ═══════════════════════════════════════════════════════════ */
 let cloudPushArmed = false;
-const pushQueue = { habits:false };
+const pushQueue = { habits:false, repas:false };
 
 /* Depuis l'import des 596 jours, `habits_data` pèse ~90 Ko. Chaque push
    déclenche un UPDATE de 90 Ko PLUS une copie intégrale de l'ancienne
@@ -1422,7 +1695,7 @@ document.getElementById('goalsOverlay').addEventListener('click', e => {
    coup d'œil si le téléphone affiche bien la dernière version déployée,
    ou une copie en cache — ce qui a coûté une soirée de corrections à
    l'aveugle sur la nav. À incrémenter à chaque déploiement. */
-const APP_VERSION = '24.09 — 16h';
+const APP_VERSION = '07.12 — Repas';
 /* Les deux chiffres après la version mesurent le viewport réel :
    « 932/932 » = l'app occupe tout l'écran, « 873/932 » = iOS ampute
    59pt en bas (bug WebKit 301994) et la bande sous la nav vient de là.
@@ -1501,10 +1774,12 @@ function finishBoot(hasCloud){
   if(cloudPushArmed && !conflictPayload){
     if(pushQueue.habits) saveHabitsData();      // recompose et n'envoie que ce qui a changé
     pushQueue.habits = false;
+    if(pushQueue.repas && window.Repas) Repas.persister();
+    pushQueue.repas = false;
   }
   // En cas de conflit, la file est abandonnée : c'est applyConflictChoice
   // qui décidera de ce qui part, une fois que l'utilisateur aura tranché.
-  if(conflictPayload) pushQueue.habits = false;
+  if(conflictPayload){ pushQueue.habits = false; pushQueue.repas = false; }
 
   refreshCloudUI();
 }
@@ -1534,7 +1809,7 @@ function refreshCloudUI(){
   // bloquées en conflit depuis des jours avec un point vert à l'écran.
   // On remonte toujours le pire des deux états.
   const RANG = { error:5, conflict:4, offline:3, syncing:2, idle:1, synced:0 };
-  const etats = Object.values(window.cloudHabitYears || {}).map(s=>s.getState());
+  const etats = Object.values(window.cloudHabitYears || {}).concat(window.cloudRepas ? [window.cloudRepas] : []).map(s=>s.getState());
   const st = etats.length
     ? etats.reduce((pire,e)=> (RANG[e.status]||0) >= (RANG[pire.status]||0) ? e : pire)
     : { status:'offline', user:null };
@@ -1562,13 +1837,21 @@ function refreshCloudUI(){
 
 /* ─── Conflit : on montre, on ne tranche pas ─── */
 function scopeStore(scope){
+  if(scope === 'repas') return window.cloudRepas;
   return (window.cloudHabitYears || {})[scope.replace('habits-','')];
 }
 function scopeLabel(scope){
+  if(scope === 'repas') return 'repas';
   return 'habitudes ' + scope.replace('habits-','');
+}
+/* Applique une version retenue : repas ou année d'habitudes. */
+function applyScopeData(scope, data){
+  if(scope === 'repas') return window.Repas ? Repas.appliquerDistant(data) : false;
+  return applyYearData(scope.replace('habits-',''), data);
 }
 
 function describe(scope, d){
+  if(scope === 'repas') return window.Repas ? Repas.decrire(d) : '';
   const days = Object.keys(d && d.days || {}).length;
   const coches = Object.values(d && d.days || {}).reduce((n,o)=>n+Object.values(o||{}).filter(v=>v===1).length, 0);
   return `${days} jour${days>1?'s':''} suivi${days>1?'s':''}<br>${coches} case${coches>1?'s':''} cochée${coches>1?'s':''}`;
@@ -1581,7 +1864,7 @@ function showConflict(scope, conflict){
     const st = scopeStore(scope);
     if(st){
       st.resolveConflict('remote', conflict.remote)
-        .then(()=>{ applyYearData(scope.replace('habits-',''), conflict.remote);
+        .then(()=>{ applyScopeData(scope, conflict.remote);
                     refreshCloudUI(); })
         .catch(e=>console.error(e));
     }
@@ -1649,9 +1932,12 @@ async function applyConflictChoice(){
   }
 
   conflictPayload = null; conflictChoice = null; conflictScope = null;
-  const y = scope.replace('habits-','');
-  lastPushed.years[y] = JSON.stringify(data);   // évite un renvoi immédiat
-  applyYearData(y, data);
+  if(scope === 'repas'){ Repas.appliquerDistant(data); }
+  else {
+    const y = scope.replace('habits-','');
+    lastPushed.years[y] = JSON.stringify(data);   // évite un renvoi immédiat
+    applyYearData(y, data);
+  }
   document.getElementById('conflictOverlay').classList.remove('open');
   showSync('Version appliquée ✓','success');
 
@@ -1763,6 +2049,8 @@ function exportEverything(){
 });
 </script>
 
+<script src="/repas.js"></script>
+
 <!-- ═══════════════════════════════════════════════════════════
      CLOUD-STORE — module partagé, chargé SANS modification.
      L'import map résout '@supabase/supabase-js' vers un CDN ESM,
@@ -1858,6 +2146,19 @@ const authStore = createStore({
 
 window.cloudHabits = habitsStore;
 
+/* Repas : un store à part (appId 'habits-repas'). Les habitudes n'en
+   dépendent pas : un souci côté repas ne bloque jamais les coches. */
+const repasStore = createStore({
+  appId: 'habits-repas',
+  supabaseUrl: SUPABASE_URL,
+  supabaseAnonKey: SUPABASE_ANON_KEY,
+  storageKey: 'repas_data',
+  isEmpty: d => !d || Object.keys(d.jours || {}).length === 0,
+  debounceMs: 5000,
+});
+try { repasStore.supabase.auth.stopAutoRefresh(); } catch(e){}
+window.cloudRepas = proteger(repasStore, 'habits-repas');
+
 /* Un conflit levé par flush() (code 40001) n'était relié à rien : le store
    restait bloqué, la pastille rouge, et plus rien ne partait vers le cloud.
    On rejoue hydrate() pour reposer le conflit proprement dans la modale. */
@@ -1876,6 +2177,7 @@ function watch(store, scope){
   });
 }
 ANNEES.forEach(y => watch(habitYearStores[y], 'habits-' + y));
+watch(window.cloudRepas, 'repas');
 
 window.cloudLogin = async () => {
   try { await authStore.signInWithGoogle(window.location.origin); }
@@ -1885,7 +2187,9 @@ window.cloudLogout = async () => {
   // flush AVANT signOut, sinon la dernière modification ne part jamais.
   try {
     for(const y of ANNEES) await habitYearStores[y].flush();
+    await window.cloudRepas.flush();
     for(const y of ANNEES) await habitYearStores[y].signOut();
+    await window.cloudRepas.signOut();
     await authStore.signOut();
   } catch(e){ console.error(e); window.showSync('Déconnexion incomplète ✗','error'); }
   window.refreshCloudUI();
@@ -1898,7 +2202,11 @@ window.cloudLogout = async () => {
 let histScope = 'habits-' + anneeCourante;
 
 window.switchHistory = (s) => {
+  if(s === 'habits') s = 'habits-' + anneeCourante;
   histScope = s;
+  const th = document.getElementById('histTabHabits'), tr = document.getElementById('histTabRepas');
+  if(th) th.classList.toggle('active', s !== 'repas');
+  if(tr) tr.classList.toggle('active', s === 'repas');
   window.cloudLoadHistory();
 };
 
@@ -1929,9 +2237,13 @@ window.cloudRestore = async (id, scope) => {
   if(!store) return;
   try {
     const data = await store.restore(id);
-    const y = scope.replace('habits-','');
-    const ok = window.applyYearData(y, data);
-    if(ok) window.noteYearPushed(y, data);
+    let ok;
+    if(scope === 'repas') ok = window.Repas.appliquerDistant(data);
+    else {
+      const y = scope.replace('habits-','');
+      ok = window.applyYearData(y, data);
+      if(ok) window.noteYearPushed(y, data);
+    }
     if(!ok) return;                       // forme invalide : rien n'a été écrit
     window.showSync('Version restaurée ✓','success');
     window.cloudLoadHistory();
@@ -1942,8 +2254,11 @@ window.cloudRestore = async (id, scope) => {
 window.buildHistoryYears = () => {
   const t = document.getElementById('histTabHabits');
   if(!t || ANNEES.length < 2) return;
-  t.textContent = 'Habitudes ' + histScope.replace('habits-','');
+  const anneeAffichee = () => histScope === 'repas' ? anneeCourante : histScope.replace('habits-','');
+  t.textContent = 'Habitudes ' + anneeAffichee();
   t.onclick = () => {
+    // Depuis l'onglet Repas, on revient d'abord sur l'année affichée.
+    if(histScope === 'repas'){ window.switchHistory('habits-' + anneeAffichee()); return; }
     const i = ANNEES.indexOf(histScope.replace('habits-',''));
     const suivante = ANNEES[(i + 1) % ANNEES.length];
     window.switchHistory('habits-' + suivante);
@@ -1964,6 +2279,9 @@ window.buildHistoryYears = () => {
         if(r.conflict) window.showConflict('habits-' + y, r.conflict);
         else if(r.applied === 'remote' && r.data) window.applyYearData(y, r.data);
       }
+      const rr = await window.cloudRepas.hydrate();
+      if(rr.conflict) window.showConflict('repas', rr.conflict);
+      else if(rr.applied === 'remote' && rr.data) window.Repas.appliquerDistant(rr.data);
     }
 
     window.finishBoot(true);
