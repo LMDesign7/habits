@@ -463,11 +463,18 @@
   .undo-btn { background: none; border: none; color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer; margin-left: auto; }
 
   /* ─── STATS PAGE ─── */
-  .stats-page { padding: 22px 16px; }
+  .stats-page { padding: 0 16px 8px; }
+  .hab-seg { margin: 4px 16px 14px; }
+  .stats-sub { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; padding: 0 6px 0 8px; margin-bottom: 12px; }
+  .yr-switch { display: flex; gap: 2px; padding: 3px; background: rgba(23,22,20,0.06); border-radius: var(--radius-pill); }
+  .yr-btn { border: none; background: transparent; padding: 5px 11px; border-radius: var(--radius-pill); font: inherit; font-size: 12.5px; font-weight: 600; color: var(--text-mid); cursor: pointer; transition: background var(--t) var(--ease), color var(--t) var(--ease); }
+  .yr-btn.active { background: var(--pearl); color: var(--ink); box-shadow: var(--pearl-shadow); }
+  .of-empty { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 90px 24px; color: var(--text-dim); text-align: center; }
+  .of-empty p { font-size: 14.5px; color: var(--text-mid); }
   .stats-header { margin-bottom: 22px; padding: 0 8px; }
   .stats-header-row { display: flex; justify-content: space-between; align-items: center; }
   .stats-title { font-size: 34px; line-height: 1.05; }
-  .stats-sub { font-size: 14.5px; color: var(--text-mid); margin-top: 6px; }
+  .stats-sub { font-size: 14.5px; color: var(--text-mid); }
   .stats-loading { text-align: center; padding: 60px 0; color: var(--text-mid); font-size: 14.5px; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .section-label { font-size: 17px; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 16px; }
@@ -852,6 +859,12 @@
     <div class="date-secondary" id="dateSec"></div>
   </div>
   <div class="week-nav" id="weekNav"></div>
+  <div class="segmented hab-seg">
+    <button class="seg-btn active" id="habSegJour" onclick="switchHabView('jour')">Jour</button>
+    <button class="seg-btn" id="habSegBilan" onclick="switchHabView('bilan')">Bilan</button>
+  </div>
+
+  <div id="habJour">
   <div class="progress-section">
     <div class="ring-wrap">
       <svg class="ring-svg" width="68" height="68" viewBox="0 0 68 68">
@@ -867,6 +880,13 @@
     </div>
   </div>
   <div class="habits-list" id="habitsList"></div>
+  </div>
+
+  <!-- Bilan : les anciennes stats, sans en-tête propre (celui de la page suffit) -->
+  <div class="stats-page" id="habBilan" style="display:none">
+    <div class="stats-sub" id="statsSub"></div>
+    <div id="statsContent"><div class="stats-loading">Chargement…</div></div>
+  </div>
 </div>
 
 <!-- ═══════ REPAS ═══════ -->
@@ -912,21 +932,18 @@
   <div id="rpBilan" style="display:none"></div>
 </div>
 
-<!-- ═══════ STATS PAGE (inchangé) ═══════ -->
-<div class="page" id="pageStats">
-  <div class="stats-page">
-    <div class="stats-header">
-      <div class="stats-header-row">
-        <div class="stats-title">Statistiques</div>
-        <button class="settings-btn" onclick="openHub()" aria-label="Réglages">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-        </button>
-      </div>
-      <div class="stats-sub" id="statsSub">Chargement...</div>
+<!-- ═══════ OUTFITS ═══════ -->
+<div class="page" id="pageOutfits">
+  <div class="header">
+    <div class="header-row">
+      <div class="brand">outfits</div>
     </div>
-    <div id="statsContent">
-      <div class="stats-loading">Chargement…</div>
-    </div>
+    <div class="date-main">Outfits</div>
+    <div class="date-secondary">En préparation</div>
+  </div>
+  <div class="of-empty">
+    <svg width="44" height="44" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6.2a1.7 1.7 0 1 1 1.7-1.7c0 1-.9 1.4-1.7 2.1v.9M11 7.5l-7.6 5.4c-.8.6-.4 1.8.6 1.8h14c1 0 1.4-1.2.6-1.8L11 7.5z"/></svg>
+    <p>Cette page arrive bientôt.</p>
   </div>
 </div>
 
@@ -943,9 +960,9 @@
     <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5v5.2a2 2 0 0 0 4 0V3.5M8.5 3.5v15M15.5 18.5v-15c-1.9.7-3 2.9-3 5.6v3.4h3"/></svg>
     <span>Repas</span>
   </button>
-  <button class="tab-btn" id="tabStats" onclick="switchTab('stats')">
-    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18v-5.5M11 18V4.5M17 18V9"/></svg>
-    <span>Stats</span>
+  <button class="tab-btn" id="tabOutfits" onclick="switchTab('outfits')">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6.2a1.7 1.7 0 1 1 1.7-1.7c0 1-.9 1.4-1.7 2.1v.9M11 7.5l-7.6 5.4c-.8.6-.4 1.8.6 1.8h14c1 0 1.4-1.2.6-1.8L11 7.5z"/></svg>
+    <span>Outfits</span>
   </button>
 </nav>
 
@@ -1130,8 +1147,20 @@ function isToday(d) { const t=new Date(); return d.getDate()===t.getDate()&&d.ge
 // ═══════════════════════════════════════
 // NAVIGATION — 3 onglets
 // ═══════════════════════════════════════
+/* Habitudes a deux vues, comme Repas : « Jour » (cocher) et « Bilan »
+   (les anciennes stats). Le bilan est recalculé à chaque ouverture :
+   c'est local et instantané. */
+let habView = 'jour';
+function switchHabView(v){
+  habView = v;
+  document.getElementById('habSegJour').classList.toggle('active', v==='jour');
+  document.getElementById('habSegBilan').classList.toggle('active', v==='bilan');
+  document.getElementById('habJour').style.display  = v==='jour'  ? '' : 'none';
+  document.getElementById('habBilan').style.display = v==='bilan' ? '' : 'none';
+  if(v==='bilan') loadStats();
+}
 function switchTab(tab) {
-  ['home','repas','stats'].forEach(k=>{
+  ['home','repas','outfits'].forEach(k=>{
     const p = 'page'+k.charAt(0).toUpperCase()+k.slice(1);
     const t = 'tab'+k.charAt(0).toUpperCase()+k.slice(1);
     document.getElementById(p).classList.toggle('active', k===tab);
@@ -1139,7 +1168,7 @@ function switchTab(tab) {
   });
   document.querySelector('.app-scroll').scrollTop = 0;
   // Recalculé à chaque visite : c'est local, instantané, et toujours à jour.
-  if (tab==='stats') loadStats();
+  if (tab==='home' && habView==='bilan') loadStats();
   if (tab==='repas' && window.Repas) Repas.render();
 }
 
@@ -1176,7 +1205,7 @@ function renderWeek() {
     const saved=habitsData.days[toSheetDate(d)];
     if(saved&&Object.values(saved).some(v=>v===1)) pill.classList.add('has-data');
     pill.innerHTML=`<span class="d-label">${labels[d.getDay()]}</span><span class="d-num">${d.getDate()}</span><span class="d-indicator"></span>`;
-    pill.addEventListener('click',()=>{ selectedDate=new Date(d); loadState(); renderHeader(); renderWeek(); renderHabits(); updateProgress(); });
+    pill.addEventListener('click',()=>{ if(habView!=='jour') switchHabView('jour'); selectedDate=new Date(d); loadState(); renderHeader(); renderWeek(); renderHabits(); updateProgress(); });
     nav.appendChild(pill);
   }
 }
@@ -1507,15 +1536,15 @@ function renderStats() {
   // Une seule année à la fois. Les précédentes restent accessibles à côté.
   let filtreHTML = '';
   if(annees.length > 1){
-    filtreHTML = '<div class="segmented" style="margin:0 4px 22px">'
-      + annees.map(y=>`<button class="seg-btn${statsYear===y?' active':''}" onclick="switchStatsYear('${y}')">${y}</button>`).join('')
+    filtreHTML = '<div class="yr-switch">'
+      + annees.map(y=>`<button class="yr-btn${statsYear===y?' active':''}" onclick="switchStatsYear('${y}')">${y}</button>`).join('')
       + '</div>';
   }
 
-  document.getElementById('statsSub').textContent =
-    `${days.length} jour${days.length>1?'s':''} tracké${days.length>1?'s':''} en ${statsYear}`;
+  document.getElementById('statsSub').innerHTML =
+    `<span>${days.length} jour${days.length>1?'s':''} tracké${days.length>1?'s':''}${annees.length>1?'':' en '+statsYear}</span>` + filtreHTML;
 
-  let ratesHTML = filtreHTML + '<div class="rate-card"><div class="section-label">Taux de réussite</div>';
+  let ratesHTML = '<div class="rate-card"><div class="section-label">Taux de réussite</div>';
 
   const rates = habits.map((name, idx) => {
     let done=0, total=0;
@@ -1695,7 +1724,7 @@ document.getElementById('goalsOverlay').addEventListener('click', e => {
    coup d'œil si le téléphone affiche bien la dernière version déployée,
    ou une copie en cache — ce qui a coûté une soirée de corrections à
    l'aveugle sur la nav. À incrémenter à chaque déploiement. */
-const APP_VERSION = '07.12 — Repas';
+const APP_VERSION = '09.12 — Outfits';
 /* Les deux chiffres après la version mesurent le viewport réel :
    « 932/932 » = l'app occupe tout l'écran, « 873/932 » = iOS ampute
    59pt en bas (bug WebKit 301994) et la bande sous la nav vient de là.
