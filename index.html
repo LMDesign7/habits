@@ -470,7 +470,30 @@
   .yr-btn { border: none; background: transparent; padding: 5px 11px; border-radius: var(--radius-pill); font: inherit; font-size: 12.5px; font-weight: 600; color: var(--text-mid); cursor: pointer; transition: background var(--t) var(--ease), color var(--t) var(--ease); }
   .yr-btn.active { background: var(--pearl); color: var(--ink); box-shadow: var(--pearl-shadow); }
   .of-empty { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 90px 24px; color: var(--text-dim); text-align: center; }
-  .of-empty p { font-size: 14.5px; color: var(--text-mid); }
+  .of-empty p { font-size: 14.5px; color: var(--text-mid); line-height: 1.5; max-width: 270px; }
+  .rp-chips.of-chips { margin: 20px 0 2px; padding: 0 20px; }
+  .rp-chips.of-chips:empty { display: none; }
+  .of-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 16px 8px; }
+  .of-card { display: block; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer;
+    background: var(--glass); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-edge); border-radius: 26px; box-shadow: var(--shadow-soft); overflow: hidden;
+    transition: transform var(--t-fast) var(--ease); }
+  .of-card:active { transform: scale(0.97); }
+  .of-img, .of-big { aspect-ratio: 4 / 5; background: linear-gradient(180deg, #FFFFFF 0%, #F1EFEB 100%); display: flex; align-items: center; justify-content: center; }
+  .of-img img, .of-big img { width: 100%; height: 100%; object-fit: contain; padding: 10%; mix-blend-mode: multiply; }
+  .of-meta { padding: 11px 14px 14px; }
+  .of-nom { font-size: 14px; font-weight: 500; letter-spacing: -0.015em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .of-marque { font-size: 12.5px; color: var(--text-mid); margin-top: 2px; min-height: 1em; }
+  .of-big { border-radius: 24px; margin-bottom: 18px; border: 1px solid rgba(255,255,255,0.9); }
+  .of-big { aspect-ratio: 1 / 1; max-height: 42vh; margin-left: auto; margin-right: auto; }
+  .of-big img { padding: 8%; }
+  .of-table { margin: 4px 0 14px; }
+  .of-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--ink); }
+  .of-row:last-child { border-bottom: none; }
+  .of-k { color: var(--text-mid); }
+  .of-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .of-tag { padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(23,22,20,0.06); font-size: 12.5px; font-weight: 500; }
+  .of-link { display: block; text-align: center; text-decoration: none; }
   .stats-header { margin-bottom: 22px; padding: 0 8px; }
   .stats-header-row { display: flex; justify-content: space-between; align-items: center; }
   .stats-title { font-size: 34px; line-height: 1.05; }
@@ -938,13 +961,11 @@
     <div class="header-row">
       <div class="brand">outfits</div>
     </div>
-    <div class="date-main">Outfits</div>
-    <div class="date-secondary">En préparation</div>
+    <div class="date-main">Références</div>
+    <div class="date-secondary" id="ofSub"></div>
   </div>
-  <div class="of-empty">
-    <svg width="44" height="44" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6.2a1.7 1.7 0 1 1 1.7-1.7c0 1-.9 1.4-1.7 2.1v.9M11 7.5l-7.6 5.4c-.8.6-.4 1.8.6 1.8h14c1 0 1.4-1.2.6-1.8L11 7.5z"/></svg>
-    <p>Cette page arrive bientôt.</p>
-  </div>
+  <div class="rp-chips of-chips" id="ofChips"></div>
+  <div id="ofGrid"></div>
 </div>
 
 </div><!-- /.app-scroll -->
@@ -1051,6 +1072,14 @@
     <p class="modal-desc">Définis le taux de réussite à atteindre pour chaque habitude.</p>
     <div class="goals-list" id="goalsList"></div>
     <button class="save-btn" onclick="saveGoals()">Enregistrer</button>
+  </div>
+</div>
+
+<!-- Outfits : fiche d'une pièce -->
+<div class="overlay" id="outfitOverlay">
+  <div class="modal">
+    <div class="modal-bar"></div>
+    <div id="ofFiche"></div>
   </div>
 </div>
 
@@ -1170,6 +1199,7 @@ function switchTab(tab) {
   // Recalculé à chaque visite : c'est local, instantané, et toujours à jour.
   if (tab==='home' && habView==='bilan') loadStats();
   if (tab==='repas' && window.Repas) Repas.render();
+  if (tab==='outfits' && window.Outfits) Outfits.render();
 }
 
 // ═══════════════════════════════════════
@@ -1724,7 +1754,7 @@ document.getElementById('goalsOverlay').addEventListener('click', e => {
    coup d'œil si le téléphone affiche bien la dernière version déployée,
    ou une copie en cache — ce qui a coûté une soirée de corrections à
    l'aveugle sur la nav. À incrémenter à chaque déploiement. */
-const APP_VERSION = '09.12 — Outfits';
+const APP_VERSION = '10.12 — Références';
 /* Les deux chiffres après la version mesurent le viewport réel :
    « 932/932 » = l'app occupe tout l'écran, « 873/932 » = iOS ampute
    59pt en bas (bug WebKit 301994) et la bande sous la nav vient de là.
@@ -2080,6 +2110,7 @@ function exportEverything(){
 
 <script src="/ciqual.js"></script>
 <script src="/repas.js"></script>
+<script src="/outfits.js"></script>
 
 <!-- ═══════════════════════════════════════════════════════════
      CLOUD-STORE — module partagé, chargé SANS modification.

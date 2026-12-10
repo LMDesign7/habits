@@ -10,8 +10,8 @@
    - Tout le reste — l'API Supabase, la connexion Google — n'est JAMAIS
      touché : ces requêtes passent directement au réseau, comme avant. */
 
-const CACHE = 'habits-v4';
-const PRECACHE = ['/', '/cloud-store.js', '/repas.js', '/ciqual.js', '/fonts/geist-latin.woff2', '/apple-touch-icon.png'];
+const CACHE = 'habits-v5';
+const PRECACHE = ['/', '/cloud-store.js', '/repas.js', '/outfits.js', '/ciqual.js', '/fonts/geist-latin.woff2', '/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
@@ -56,6 +56,12 @@ self.addEventListener('fetch', (e) => {
     const net = fetchAndCache(new Request('/', { cache: 'no-cache' }), '/');
     e.waitUntil(net.catch(() => {}));
     e.respondWith(caches.match('/').then((m) => m || net));
+    return;
+  }
+
+  // Liste des références : le réseau d'abord (elle change à chaque ajout), le cache hors ligne.
+  if (url.pathname === '/outfits/outfits.json') {
+    e.respondWith(fetchAndCache(req).catch(() => caches.match(req)));
     return;
   }
 

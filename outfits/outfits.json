@@ -1,0 +1,57 @@
+[
+  {
+    "id": "axel-orbit-vintage-blanc",
+    "nom": "Orbit Vintage",
+    "marque": "Axel Arigato",
+    "categorie": "Chaussures",
+    "taille": "40",
+    "prix": "250 €",
+    "lien": "https://www.mrporter.com/en-gb/mens/product/axel-arigato/shoes/low-top-sneakers/orbit-vintage-leather-sneakers/1647597311155051",
+    "note": "Cuir blanc, empiècements en daim gris clair, semelle rétro.",
+    "image": "outfits/axel-orbit-vintage-blanc.jpg",
+    "ajoute": "2026-12-10T09:40"
+  },
+  {
+    "id": "uniqlo-airism-tee",
+    "nom": "T-shirt AIRism",
+    "marque": "Uniqlo",
+    "categorie": "Hauts",
+    "taille": "S",
+    "lien": "https://www.uniqlo.com/fr/fr/men/airism/tops/t-shirts",
+    "note": "Jersey léger et frais, sèche vite.",
+    "image": "outfits/uniqlo-airism-tee.jpg",
+    "ajoute": "2026-12-10T09:42"
+  },
+  {
+    "id": "uniqlo-chemise-super-non-iron",
+    "nom": "Chemise Super Non-Iron",
+    "marque": "Uniqlo",
+    "categorie": "Hauts",
+    "taille": "M",
+    "lien": "https://www.uniqlo.com/fr/fr/men/tops",
+    "note": "Coupe slim, ne se froisse pas, pas besoin de repasser.",
+    "image": "outfits/uniqlo-chemise-super-non-iron.jpg",
+    "ajoute": "2026-12-10T09:42:30"
+  },
+  {
+    "id": "zara-pull-col-zippe-perle",
+    "nom": "Pull maille perlée col zippé",
+    "marque": "Zara",
+    "categorie": "Pulls",
+    "taille": "M",
+    "lien": "https://www.zara.com/fr/fr/pull-en-maille-perlee-a-col-zippe-p09598397.html",
+    "note": "Maille perlée épaisse, col camionneur zippé. Réf. 9598/397/800.",
+    "image": "outfits/zara-pull-col-zippe-perle.jpg",
+    "ajoute": "2026-12-10T09:47"
+  },
+  {
+    "id": "ca-veste-costume-slim",
+    "nom": "Veste de costume slim",
+    "marque": "C&A",
+    "categorie": "Vestes",
+    "taille": "48",
+    "note": "Slim fit, tissu stretch (polyester, viscose, élasthanne Lycra).",
+    "image": "outfits/ca-veste-costume-slim.jpg",
+    "ajoute": "2026-12-10T09:49"
+  }
+]
