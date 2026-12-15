@@ -153,8 +153,9 @@ const ALIMENTS = [
   ['Hachis parmentier', 'hachis parmentier,parmentier', 138,6,9.4,8.2, 300,'part'],
   ['Gratin dauphinois', 'gratin,gratin dauphinois', 113,3.4,14.5,4.2, 200,'part'],
   ['Quiche', 'quiche,tarte salee,quiche lorraine', 269,8.4,21.5,16.4, 150,'part'],
-  ['Tartiflette', 'tartiflette,raclette plat', 161,6,13.5,8.9, 350,'assiette'],
-  ['Raclette', 'raclette', 342,23.4,0,27.5, 450,'assiette'],
+  ['Tartiflette', 'tartiflette', 161,6,13.5,8.9, 350,'assiette'],
+  // Repas complet : ~200 g de fromage, pommes de terre, charcuterie.
+  ['Raclette', 'raclette', 208,12.5,8.7,13.4, 530,'assiette'],
   ['Pâtes bolognaise', 'bolognaise,bolo,pate bolognaise,spaghetti bolognaise', 116,5.3,13.6,4.1, 350,'assiette'],
   ['Pâtes carbonara', 'carbonara,pate carbonara', 161,5.9,14.2,8.7, 350,'assiette'],
   ['Risotto', 'risotto', 120,2.7,18.4,3.8, 300,'assiette'],
@@ -197,7 +198,7 @@ const ALIMENTS = [
   // Sucré, snacks
   ['Chocolat noir', 'chocolat noir,chocolat', 591,10.4,26.9,46.3, 10,'carré'],
   ['Chocolat au lait', 'chocolat lait', 550,7.5,58.9,30.8, 10,'carré'],
-  ['Gâteau', 'gateau,cake,brownie,fondant', 410,5.5,51.8,19.6, 80,'part'],
+  ['Gâteau', 'gateau,cake,brownie,fondant,fondant chocolat,gateau chocolat,moelleux,moelleux chocolat', 410,5.5,51.8,19.6, 80,'part'],
   ['Cookie', 'cookie', 507,6.8,57,27.1, 25,'cookie'],
   ['Biscuits', 'biscuit,petit beurre,gateau sec,prince,bn', 433,7.8,67.8,13.8, 10,'biscuit'],
   ['Barre chocolatée', 'barre chocolatee,snickers,mars,twix,kinder bueno,bounty,kitkat', 492,5.6,61.4,24.1, 45,'barre'],
@@ -312,13 +313,28 @@ const PORTION_GROUPE = {
   '0801':70,'0802':70,'0803':100,'0901':10,'0902':10,'0903':10,'0904':5,'0905':10,
   '1001':20,'1002':20,'1003':50,'1004':2,'1005':2,'1006':5,'1007':10,'1008':100,'1009':50,'1010':30,
 };
-function versAliment(e){
+/* « Gratin de poisson et purée ou brandade aux pommes de terre ou parmentier
+   de poisson, préemballé » → « Brandade aux pommes de terre » : on garde la
+   partie avant la virgule et, s'il y a des « ou », la variante qui contient
+   les mots tapés. */
+function nomCourt(nom, q){
+  let s = String(nom).replace(/\s*\([^)]*\)/g,'').split(',')[0].trim();
+  const alts = s.split(/\s+ou\s+/);
+  if(alts.length > 1){
+    const qs = new Set(q || []);
+    let best = alts[0], bn = -1;
+    alts.forEach(a => { const n = jetons(a).filter(t => qs.has(t)).length; if(n > bn){ bn = n; best = a; } });
+    s = best.trim();
+  }
+  return capitaliser(s);
+}
+function versAliment(e, q){
   const [nom, k,p,g,l, grp] = e.r;
   let portion = PORTION_GROUPE[grp] || 100;
   if(/^Pizza/.test(nom)) portion = 350;
   if(grp === '0603') portion = k > 150 ? 40 : k > 60 ? 125 : 250;   // alcool fort / vin / bière
-  const label = nom.replace(/\s*\(aliment moyen\)/,'').replace(/,\s*préemballée?s?/,'').replace(/,\s*rayon (frais|ambiant)/,'');
-  return { label, per100:[k,p,g,l], portion, unite:'portion', unites:{}, cru:1,
+  const label = nomCourt(nom, q);
+  return { label, nomCiqual: nom, per100:[k,p,g,l], portion, unite:'portion', unites:{}, cru:1,
            liquide: /^(0501|0601|0602|0603)$/.test(grp), ciqual:true };
 }
 
@@ -331,6 +347,18 @@ function indexer(entree){
 const INDEX = ALIMENTS.map(indexer);
 const LIQUIDES = new Set(['verre','tasse','canette','demi']);
 const PAINS = new Set(['Pain','Baguette','Pain complet','Pain de mie','Pain burger']);
+const ABREGES = new Set(['pdt','mayo','bolo','bbq','bn','grec']);
+const LEGUMES = new Set(['Légumes','Brocolis','Haricots verts','Carottes','Courgettes','Tomate','Concombre','Épinards','Champignons','Poivron','Oignon','Petits pois','Maïs','Pommes de terre','Patate douce','Lentilles','Pois chiches','Haricots rouges']);
+/* Retrouve, dans le texte tapé, les mots (avec accents) qui vont du jeton a au jeton b. */
+function texteOrigine(brut, toks){
+  if(!toks.length) return null;
+  const mots = [...String(brut).matchAll(/[\p{L}\p{N}]+/gu)].map(m => ({ i:m.index, f:m.index + m[0].length, t:sing(sansAccents(m[0])) }));
+  const a = mots.find(m => m.t === toks[0]);
+  if(!a) return null;
+  const b = mots.filter(m => m.i >= a.i && m.t === toks[toks.length-1]).pop();
+  if(!b) return null;
+  return String(brut).slice(a.i, b.f).replace(/\s+/g,' ').trim();
+}
 const COMPLETS = new Set(['Burger','Kebab','Tacos','Sandwich jambon-beurre','Sandwich poulet','Croque-monsieur','Panini','Wrap']);
 
 /* ─────────────────────────────────────────────
@@ -353,6 +381,10 @@ function normaliser(d){
   d.profil = Object.assign({}, PROFIL_DEFAUT, d.profil || {});
   if(!d.jours || typeof d.jours !== 'object' || Array.isArray(d.jours)) d.jours = {};
   if(!d.perso || typeof d.perso !== 'object' || Array.isArray(d.perso)) d.perso = {};
+  // Anciens noms Ciqual à rallonge mémorisés tels quels : on les raccourcit.
+  Object.entries(d.perso).forEach(([cle, v]) => {
+    if(v && typeof v.label === 'string' && /,|\sou\s|\(/.test(v.label)) v.label = nomCourt(v.label, cle.split(' '));
+  });
   return d;
 }
 
@@ -450,7 +482,7 @@ function trouver(tok, index){
       for(let j=0; j<seq.length; j++) if(prises[i+j] || tok[i+j] !== seq[j]){ ok = false; break; }
       if(ok){
         for(let j=0; j<seq.length; j++) prises[i+j] = true;
-        trouves.push({ a, pos:i });
+        trouves.push({ a, pos:i, len:seq.length });
         break;
       }
     }
@@ -508,36 +540,55 @@ function estimerMorceau(brut){
     let e = chercherCiqual(utiles, cru, false);
     // Plusieurs mots sans résultat exact : on réessaie avec le premier nom.
     if(!e && utiles.length > 1) e = chercherCiqual([utiles[0]], cru, true);
-    if(e) trouves = [{ a: versAliment(e), pos: 0 }];
+    if(e) trouves = [{ a: versAliment(e, utiles), pos: 0 }];
   } else if(trouves.length && (utiles.length || trouves.length > 1) && trouves.every(x => !x.a.perso)){
     // « croque madame », « flan pâtissier » : un plat plus précis existe dans Ciqual
     // avec TOUS les mots dans son nom → il remplace l'aliment générique.
     const tous = tok.filter(t => t.length >= 3 && !DESCRIPTEURS.has(t));
     const precis = chercherCiqual(tous, cru, true, true);
-    if(precis) trouves = [{ a: versAliment(precis), pos: 0 }];
+    if(precis) trouves = [{ a: versAliment(precis, tous), pos: 0 }];
     else {
       // « tartine de rillettes » : le pain est connu, les rillettes viennent de Ciqual.
       const e = utiles.length ? chercherCiqual(utiles, cru, true) : null;
-      if(e) trouves.push({ a: versAliment(e), pos: 99 });
+      if(e) trouves.push({ a: versAliment(e, utiles), pos: 99 });
     }
   }
   // Un sandwich, un burger… contient déjà son pain : on ne le compte pas deux fois.
   if(trouves.some(x => COMPLETS.has(x.a.label))) trouves = trouves.filter(x => !PAINS.has(x.a.label));
+  // « Velouté de potiron », « soupe de légumes » : les légumes sont dans la soupe.
+  const soupe = trouves.find(x => x.a.label === 'Soupe');
+  if(soupe){
+    trouves = trouves.filter(x => x === soupe || !(LEGUMES.has(x.a.label) || x.a.ciqual));
+    soupe.pos = 0; soupe.len = tok.length;
+  }
   const nb = n == null ? 1 : n;
 
+  const motsTous = tok.filter(t => t.length >= 3 && !DESCRIPTEURS.has(t));
   if(!trouves.length){
     const cle = cleTexte(brut);
-    return [{ label: brut.trim(), cle, n:nb, inconnu:true, kcal:null, p:0, g:0, l:0, detail:'' }];
+    return [{ label: brut.trim(), cle, n:nb, inconnu:true, mots:motsTous, texte:brut.trim(), kcal:null, p:0, g:0, l:0, detail:'' }];
   }
 
-  return trouves.map(({a}, i) => {
+  // Mots qui ont servi à reconnaître un aliment : base des propositions « Pas ça ? ».
+  const motsDe = (pos, len) => trouves.length > 1 && len ? tok.slice(pos, pos + len) : motsTous;
+  return trouves.map(({a, pos, len}, i) => {
     let g, vals, detail;
+    // « bœuf bourguignon » est rangé avec la blanquette, « muesli » avec le granola :
+    // on affiche ce que Lucas a écrit plutôt qu'un autre plat.
+    let nom = a.label;
+    if(!a.ciqual && !a.perso && len){
+      const vu = tok.slice(pos, pos + len);
+      const lab = new Set(cleLabel(a.label).split(' '));
+      const propre = a.label === 'Soupe' || !vu.some(t => lab.has(t));
+      const txt = propre ? texteOrigine(brut, vu) : null;
+      if(txt && txt.length >= 4 && !ABREGES.has(sansAccents(txt))) nom = capitaliser(txt);
+    }
     if(a.unitaire){
       // Aliment personnel mémorisé par portion
       const q = i === 0 ? nb * taille : nb;
       vals = a.unitaire.map(v => v * q);
       detail = q === 1 ? '' : `× ${fmt1(q)}`;
-      return { label:a.label, cle:a.cle, n:q, perso:true, gram:null, kcal:vals[0], p:vals[1], glu:vals[2], l:vals[3], detail };
+      return { label:nom, mots:motsDe(pos, len), texte:brut.trim(), cle:a.cle, n:q, perso:true, gram:null, kcal:vals[0], p:vals[1], glu:vals[2], l:vals[3], detail };
     }
     if(i === 0 && grammes != null) g = grammes;
     else if(i === 0 && contenant){
@@ -554,10 +605,10 @@ function estimerMorceau(brut){
       : `${fmt1(nb)} ${unite}${nb > 1 && !/s$/.test(unite) ? 's' : ''} · ${fmt(g)} ${liquide ? 'ml' : 'g'}`;
     if(cru && a.cru > 1 && i === 0) detail += ' cru';
     if(a.ciqual) detail += ' · Ciqual';
-    const cle = a.perso ? a.cle : (trouves.length > 1 ? cleLabel(a.label) : (cleTexte(brut) || cleLabel(a.label)));
-    return { label:a.label, cle, n:nb, gram:g, parGramme: grammes != null && i === 0, perso:!!a.perso,
+    const cle = a.perso ? a.cle : (trouves.length > 1 ? cleLabel(nom) : (cleTexte(brut) || cleLabel(nom)));
+    return { label:nom, mots:motsDe(pos, len), texte:brut.trim(), cle, n:nb, gram:g, parGramme: grammes != null && i === 0, perso:!!a.perso,
              kcal:vals[0], p:vals[1], glu:vals[2], l:vals[3], detail };
-  }).map(x => ({ label:x.label, cle:x.cle, n:x.n, grammes:x.gram, parGramme:x.parGramme,
+  }).map(x => ({ label:x.label, mots:x.mots, texte:x.texte, cle:x.cle, n:x.n, grammes:x.gram, parGramme:x.parGramme,
                  perso:x.perso, kcal:x.kcal, p:x.p, g:x.glu, l:x.l, detail:x.detail }));
 }
 
@@ -565,7 +616,7 @@ function estimer(texte){
   const items = [];
   decouper(texte).forEach(m => estimerMorceau(m).forEach(it => items.push(it)));
   return items.map(it => ({
-    label: it.label, cle: it.cle, n: it.n, detail: it.detail || '',
+    label: it.label, cle: it.cle, mots: it.mots || [], texte: it.texte || '', n: it.n, detail: it.detail || '',
     parGramme: !!it.parGramme, grammes: it.grammes || null,
     inconnu: !!it.inconnu, perso: !!it.perso,
     kcal: it.kcal == null ? null : Math.round(it.kcal),
@@ -735,7 +786,7 @@ function renderApercu(){
   box.innerHTML = apercu.map((it, i) => `
     <div class="rp-item${it.inconnu?' unknown':''}">
       <div class="rp-item-body">
-        <div class="rp-item-name">${esc(it.label)}${it.perso?'<span class="rp-tag">mémorisé</span>':''}</div>
+        <button type="button" class="rp-item-name" onclick="Repas.ouvrirChoix(${i})" aria-label="Changer l'aliment ${esc(it.label)}"><span class="rp-item-lab">${esc(it.label)}${it.cle||it.mots&&it.mots.length?'&nbsp;'+ICONE_CHEVRON:''}</span>${it.perso?'<span class="rp-tag">mémorisé</span>':''}</button>
         <div class="rp-item-sub">${it.inconnu ? 'Pas reconnu. Indique les kcal, je retiendrai.' : esc(it.detail) + (it.detail?' · ':'') + fmt1(it.p) + ' g prot.'}</div>
       </div>
       <label class="rp-num">
@@ -795,12 +846,13 @@ function renderSport(){
     <div class="rp-card-head"><span>Activité</span>${(j.sport||[]).length ? `<span class="rp-head-num">+ ${fmt(j.sport.reduce((s,x)=>s+x.kcal,0))} kcal</span>` : ''}</div>
     ${(j.sport||[]).map(s => `
       <div class="rp-sport-row">
-        <div><div class="rp-meal-txt">${esc((SPORTS[s.type]||{nom:s.type}).nom)}</div><div class="rp-meal-sub">${s.min} min · ajoutées à ton budget du jour</div></div>
+        <div><div class="rp-meal-txt">${esc((SPORTS[s.type]||{nom:s.type}).nom)}</div><div class="rp-meal-sub">${s.min} min · ajoutées à ton objectif du jour</div></div>
         <div class="rp-meal-kcal">${fmt(s.kcal)}</div>
         <button class="rp-x" aria-label="Retirer" onclick="Repas.retirerSport('${s.id}')">${ICONE_X}</button>
       </div>`).join('')}
     <button class="ghost-btn rp-add-sport" onclick="Repas.ouvrirSport()">Ajouter une séance</button>`;
 }
+const ICONE_CHEVRON = '<svg class="rp-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 const ICONE_X = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
 /* ─────────────────────────────────────────────
@@ -816,11 +868,11 @@ function verdictJour(k){
   if(!t.n){ return { titre:'Pas de saisie', etat:'vide', lignes:['Aucun repas noté ce jour-là.'] }; }
   if(aujourdhui && ecart < 0){
     titre = `Encore ${fmt(-ecart)} kcal`; etat = 'encours';
-    lignes.push(`Journée en cours. Tu es à ${Math.round(t.kcal / t.budget * 100)} % de ton budget.`);
+    lignes.push(`Journée en cours. Tu as mangé ${Math.round(t.kcal / t.budget * 100)} % de ton objectif du jour.`);
   } else if(ecart <= 50){
     titre = 'Objectif tenu'; etat = 'ok';
     lignes.push(ecart < -400 ? `Tu es ${fmt(-ecart)} kcal sous ton objectif. Un peu bas : manger trop peu fait aussi perdre du muscle.`
-      : `${fmt(t.kcal)} kcal pour un budget de ${fmt(t.budget)}.`);
+      : `${fmt(t.kcal)} kcal pour un objectif de ${fmt(t.budget)}.`);
   } else {
     titre = `Dépassé de ${fmt(ecart)} kcal`; etat = 'ko';
   }
@@ -967,6 +1019,90 @@ function corriger(i, val){
   if(apercu[i] && apercu[i].kcal == null) apercu[i].kcal = Math.round(+val);
   renderApercu();
   window.showSync && showSync('Retenu pour la prochaine fois ✓','success');
+}
+
+/* ─── « Pas ça ? » : choisir un autre aliment pour une ligne ─── */
+let choixIndex = -1, choixRecherche = '';
+function propositions(mots){
+  mots = mots.filter(t => t.length >= 2 && !MOTS_VIDES.has(t));
+  if(!mots.length) return [];
+  const res = [], vus = new Set();
+  const pousser = (label, per100, portion, unite, source) => {
+    const k = sansAccents(label);
+    if(vus.has(k) || res.length >= 12) return;
+    vus.add(k); res.push({ label, per100, portion, unite, source });
+  };
+  // 1. Liste courante (elle connaît les portions)
+  INDEX.map(a => {
+    let sc = 0;
+    a.seqs.forEach(seq => { const n = seq.filter(t => mots.includes(t)).length; if(n === seq.length) sc = Math.max(sc, 10 + n); else if(n) sc = Math.max(sc, n); });
+    jetons(a.label).forEach(t => { if(mots.includes(t)) sc = Math.max(sc, 9); });
+    return { a, sc };
+  }).filter(x => x.sc > 0).sort((x,y) => y.sc - x.sc).slice(0, 4)
+    .forEach(({a}) => pousser(a.label, a.per100, a.portion, a.unite, 'liste'));
+  // 2. Table Ciqual : tous les mots d'abord, puis au moins un
+  const notes = [];
+  for(const e of indexCiqual()){
+    const n = mots.filter(t => e.t.has(t)).length;
+    if(!n) continue;
+    const tete = mots.filter(t => e.h.has(t)).length;
+    const premier = jetons(e.r[0])[0] === mots[0];
+    notes.push({ e, sc: n * 10 + tete * 4 + (premier ? 5 : 0) + (e.moyen ? 3 : 0) - e.n * 0.35 });
+  }
+  notes.sort((x,y) => y.sc - x.sc).slice(0, 20).forEach(({e}) => {
+    const a = versAliment(e, mots);
+    pousser(a.label, a.per100, a.portion, a.unite, 'ciqual');
+  });
+  return res;
+}
+function ouvrirChoix(i){
+  const it = apercu[i]; if(!it) return;
+  choixIndex = i; choixRecherche = '';
+  document.getElementById('rpChoixRecherche').value = '';
+  renderChoix();
+  document.getElementById('repasChoixOverlay').classList.add('open');
+}
+function choixChercher(v){ choixRecherche = v; renderChoix(); }
+function renderChoix(){
+  const it = apercu[choixIndex]; if(!it) return;
+  const mots = choixRecherche.trim() ? jetons(choixRecherche) : (it.mots && it.mots.length ? it.mots : jetons(it.label));
+  const props = propositions(mots);
+  document.getElementById('rpChoixDesc').innerHTML = `Tu as écrit « ${esc(it.texte || it.label)} ». Choisis l'aliment le plus proche, je m'en souviendrai.`;
+  document.getElementById('rpChoixListe').innerHTML = props.length ? props.map((x, j) => {
+    const kcal = x.per100[0] * x.portion / 100;
+    const actuel = sansAccents(x.label) === sansAccents(it.label);
+    return `<button type="button" class="rp-choix${actuel ? ' on' : ''}" onclick="Repas.choisirAliment(${j})">
+      <span class="rp-choix-body"><span class="rp-choix-nom">${esc(x.label)}</span>
+      <span class="rp-choix-sub">${fmt(x.per100[0])} kcal / 100 g · ${fmt1(x.per100[1])} g prot.</span></span>
+      <span class="rp-choix-kcal">${fmt(kcal)}<small>kcal · ${fmt(x.portion)} g</small></span>
+    </button>`;
+  }).join('') : `<div class="rp-choix-vide">Rien trouvé. Essaie un autre mot.</div>`;
+  renderChoix.props = props;
+  document.getElementById('rpChoixOublier').style.display = it.perso && it.cle ? '' : 'none';
+}
+function choisirAliment(j){
+  const it = apercu[choixIndex], x = (renderChoix.props || [])[j];
+  if(!it || !x) return;
+  const cle = it.cle || cleTexte(it.texte || it.label);
+  if(cle){
+    data.perso[cle] = {
+      label: x.label, base: 'g', portion: x.portion, unite: x.unite || 'portion',
+      kcal: x.per100[0], p: x.per100[1], g: x.per100[2], l: x.per100[3],
+    };
+    persister();
+  }
+  fermer('repasChoixOverlay');
+  apercu = estimer(document.getElementById('rpTexte').value);
+  renderApercu();
+  window.showSync && showSync('Retenu pour la prochaine fois ✓','success');
+}
+function oublierChoix(){
+  const it = apercu[choixIndex];
+  if(it && it.cle && data.perso[it.cle]){ delete data.perso[it.cle]; persister(); }
+  fermer('repasChoixOverlay');
+  apercu = estimer(document.getElementById('rpTexte').value);
+  renderApercu();
+  window.showSync && showSync('Oublié ✓','success');
 }
 
 function ajouter(){
@@ -1174,13 +1310,13 @@ function decrire(d){
 }
 
 // Fermeture des modales au clic extérieur
-['repasEditOverlay','repasSportOverlay','repasProfilOverlay'].forEach(id => {
+['repasEditOverlay','repasSportOverlay','repasProfilOverlay','repasChoixOverlay'].forEach(id => {
   const el = document.getElementById(id);
   if(el) el.addEventListener('click', e => { if(e.target.id === id) el.classList.remove('open'); });
 });
 
 window.Repas = {
-  render, onSaisie, corriger, ajouter, reprendre, choisirMoment, allerA, semaine, changerVue,
+  render, onSaisie, corriger, ajouter, ouvrirChoix, choixChercher, choisirAliment, oublierChoix, reprendre, choisirMoment, allerA, semaine, changerVue,
   ouvrirEdition, editMoment, editVal, editRetirer, enregistrerEdition, supprimerRepas, dupliquerAujourdhui,
   ouvrirSport, sportChoix, ajouterSport, retirerSport,
   ouvrirProfil, profilChamp, profilRythme, profilMaj, enregistrerProfil, oublierPerso,

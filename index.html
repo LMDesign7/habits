@@ -755,6 +755,22 @@
   .rp-item + .rp-item { border-top: 1px solid var(--line); }
   .rp-item-body { flex: 1; min-width: 0; }
   .rp-item-name { font-size: 14.5px; font-weight: 500; color: var(--ink); letter-spacing: -0.015em; display: flex; align-items: center; gap: 6px; }
+  button.rp-item-name { background: none; border: 0; padding: 0; margin: 0; font-family: inherit; text-align: left; cursor: pointer; max-width: 100%; -webkit-tap-highlight-color: transparent; }
+  .rp-item-lab { min-width: 0; }
+  .rp-chev { display: inline-block; vertical-align: -1px; color: var(--text-dim); transition: color var(--t); }
+  #rpChoixRecherche::-webkit-search-cancel-button { -webkit-appearance: none; }
+  button.rp-item-name:active .rp-chev { color: var(--accent); }
+  .rp-choix-liste { margin-top: 14px; }
+  .rp-choix { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 2px; background: none; border: 0; border-bottom: 1px solid var(--line); font-family: inherit; text-align: left; cursor: pointer; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  .rp-choix:active { background: rgba(23,22,20,0.03); }
+  .rp-choix-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .rp-choix-nom { font-size: 14.5px; font-weight: 500; letter-spacing: -0.015em; }
+  .rp-choix-sub { font-size: 12px; color: var(--text-mid); }
+  .rp-choix-kcal { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rp-choix-kcal small { font-size: 11px; font-weight: 400; color: var(--text-mid); }
+  .rp-choix.on .rp-choix-nom { color: var(--accent); }
+  .rp-choix.on .rp-choix-nom::after { content: ' ✓'; }
+  .rp-choix-vide { padding: 18px 2px; font-size: 14px; color: var(--text-mid); }
   .rp-item-sub { font-size: 12px; color: var(--text-mid); margin-top: 2px; }
   .rp-item.unknown .rp-item-sub { color: #8A5A1C; }
   .rp-tag { font-size: 10.5px; font-weight: 600; color: var(--text-mid); background: rgba(23,22,20,0.06); padding: 2px 7px; border-radius: var(--radius-pill); }
@@ -1098,12 +1114,24 @@
   </div>
 </div>
 
+<!-- Repas : choisir un autre aliment -->
+<div class="overlay" id="repasChoixOverlay">
+  <div class="modal">
+    <div class="modal-bar"></div>
+    <h2>C'était quoi ?</h2>
+    <p class="modal-desc" id="rpChoixDesc"></p>
+    <input class="field-input" id="rpChoixRecherche" type="search" placeholder="Chercher un autre aliment" autocomplete="off" oninput="Repas.choixChercher(this.value)">
+    <div class="rp-choix-liste" id="rpChoixListe"></div>
+    <button class="ghost-btn" id="rpChoixOublier" onclick="Repas.oublierChoix()">Oublier ce que j'avais retenu</button>
+  </div>
+</div>
+
 <!-- Repas : séance de sport -->
 <div class="overlay" id="repasSportOverlay">
   <div class="modal">
     <div class="modal-bar"></div>
     <h2>Séance</h2>
-    <p class="modal-desc">Les calories dépensées s'ajoutent à ton budget du jour.</p>
+    <p class="modal-desc">Les calories dépensées s'ajoutent à ton objectif du jour.</p>
     <div class="field-label">Activité</div>
     <div class="rp-chips" id="rpSportTypes" style="flex-wrap:wrap"></div>
     <div class="field-label" style="margin-top:6px">Durée</div>
