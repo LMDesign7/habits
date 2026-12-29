@@ -10,7 +10,7 @@
    - Tout le reste — l'API Supabase, la connexion Google — n'est JAMAIS
      touché : ces requêtes passent directement au réseau, comme avant. */
 
-const CACHE = 'habits-v8';
+const CACHE = 'habits-v9';
 const PRECACHE = ['/', '/cloud-store.js', '/repas.js', '/outfits.js', '/rappel.js', '/ciqual.js', '/fonts/geist-latin.woff2', '/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

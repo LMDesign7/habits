@@ -11,9 +11,10 @@ const HEURE = 21;
 
 /* À garder en accord avec HABITS dans index.html.
    « dormir » n'y est pas : coché le jour J, il parle de la nuit qui suit,
-   donc à 21h il est forcément vide. Airdrop s'arrête fin 2026. */
+   donc à 21h il est forcément vide. Airdrop s'arrête fin 2026,
+   les étirements commencent en 2027. */
 const A_COCHER = ['reveil', 'nofastfood', 'sport', 'travail', 'lecture', 'tracking', 'eau', 'skincare'];
-const aCocher = (annee: string) => annee <= '2026' ? [...A_COCHER, 'airdrop'] : A_COCHER;
+const aCocher = (annee: string) => annee <= '2026' ? [...A_COCHER, 'airdrop'] : [...A_COCHER, 'etirements'];
 
 const cleSecrete = () => {
   const cles = Deno.env.get('SUPABASE_SECRET_KEYS');
