@@ -1174,8 +1174,8 @@
 // CONFIG HABITUDES (inchangé)
 // ═══════════════════════════════════════
 const HABITS = [
-  { id:'reveil',     name:'Réveil 6h30',      icon:'⏰', col:'Réveil 6h30' },
-  { id:'dormir',     name:'Dormir 22h',        icon:'🌙', col:'Dormir 22h' },
+  { id:'reveil',     name:'Réveil 6h30',      icon:'⏰', col:'Réveil 6h30', des2027:'Réveil 7h' },
+  { id:'dormir',     name:'Dormir 22h',        icon:'🌙', col:'Dormir 22h', des2027:'Dormir 23h' },
   { id:'nofastfood', name:'No fast food',      icon:'🥗', col:'No fast food' },
   { id:'sport',      name:'Sport',             icon:'💪', col:'Sport' },
   { id:'travail',    name:'Travail / Projets', icon:'💼', col:'Travail / Projets' },
@@ -1183,8 +1183,23 @@ const HABITS = [
   { id:'tracking',   name:'Tracking',          icon:'📊', col:'Tracking' },
   { id:'eau',        name:"1,5L d'eau",        icon:'💧', col:"1,5L d'eau" },
   { id:'skincare',   name:'Skincare',          icon:'✨', col:'Skincare' },
-  { id:'airdrop',    name:'Airdrop',           icon:'🪂', col:'Airdrop' },
+  { id:'airdrop',    name:'Airdrop',           icon:'🪂', col:'Airdrop', jusqua:'2026' },
 ];
+
+/* `jusqua` : dernière année où l'habitude est suivie. Au-delà, elle sort de
+   la liste du jour et du compteur ; les jours déjà cochés ne bougent pas. */
+function habitsFor(y){ return HABITS.filter(h => !h.jusqua || y <= h.jusqua); }
+
+/* `des2027` : nouveau nom à partir de 2027 (les horaires visés ont changé).
+   Les années d'avant gardent l'ancien, car leurs cases répondaient à lui. */
+function habitNom(h, y){ return (h.des2027 && y >= '2027') ? h.des2027 : h.name; }
+
+/* Objectifs par défaut d'une année, en %. Ils complètent ceux de l'année
+   d'avant, tant que rien n'a été enregistré dans Réglages > Objectifs.
+   71 = 5 jours sur 7 · 60 = 4 à 5 jours sur 7 · 85 = un écart par semaine. */
+const GOALS_DEFAULT = {
+  '2027': { reveil:71, dormir:71, travail:90, tracking:90, eau:85, nofastfood:85, sport:60, skincare:71, lecture:71 },
+};
 
 /* Habitudes suivies en 2025 puis abandonnées. Leurs données sont
    importées et conservées ; elles n'apparaissent pas dans la liste
@@ -1270,7 +1285,9 @@ function renderWeek() {
 
 /* ═══════════════════════════════════════════════════════════
    DONNÉES HABITUDES — clé consolidée `habits_data`
-   Forme : { days: { "26.08.26": {reveil:1,…} }, goals: { reveil:80 } }
+   Forme en mémoire : { days: { "26.08.26": {reveil:1,…} },
+                        goals: { "2026": { reveil:80 } } }
+   Chaque année garde ses propres objectifs, rangés dans son seau.
 
    MIGRATION : les anciennes clés `hab_*` sont LUES pour construire
    `habits_data`, puis laissées en place. Elles ne sont JAMAIS
@@ -1360,20 +1377,10 @@ function reloadHabitsFromBuckets(){
   const annees = habitYears();
   annees.forEach(y=>{
     const b = readBucket(y);
-    if(b) Object.assign(habitsData.days, b.days);
+    if(!b) return;
+    Object.assign(habitsData.days, b.days);
+    if(b.goals && Object.keys(b.goals).length) habitsData.goals[y] = b.goals;
   });
-  // Les objectifs vivent dans le seau de l'année en cours. S'il n'existe
-  // pas encore (1er janvier), on hérite de la dernière année connue.
-  const cur = String(new Date().getFullYear());
-  const courant = readBucket(cur);
-  if(courant && courant.goals && Object.keys(courant.goals).length){
-    habitsData.goals = courant.goals;
-  } else {
-    for(let i = annees.length - 1; i >= 0; i--){
-      const b = readBucket(annees[i]);
-      if(b && b.goals && Object.keys(b.goals).length){ habitsData.goals = b.goals; break; }
-    }
-  }
 }
 
 function loadHabitsData(){
@@ -1407,9 +1414,11 @@ function saveHabitsData(){
     const y = yearOfKey(k);
     (seaux[y] = seaux[y] || { days:{}, goals:{} }).days[k] = v;
   }
-  const cur = String(new Date().getFullYear());
-  seaux[cur] = seaux[cur] || { days:{}, goals:{} };
-  seaux[cur].goals = habitsData.goals || {};
+  // Chaque année repart avec SES objectifs : au 1er janvier, ceux de l'année
+  // écoulée ne sont ni effacés, ni recopiés dans la nouvelle.
+  for(const [y,g] of Object.entries(habitsData.goals)){
+    (seaux[y] = seaux[y] || { days:{}, goals:{} }).goals = g;
+  }
   seaux = canon(seaux);
 
   for(const [y, b] of Object.entries(seaux)){
@@ -1432,11 +1441,12 @@ function saveState() {
 
 function renderHabits() {
   const list=document.getElementById('habitsList'); list.innerHTML='';
-  HABITS.forEach((h,i)=>{
-    const done=state[h.id]===1, el=document.createElement('div');
+  const annee=String(selectedDate.getFullYear());
+  habitsFor(annee).forEach((h,i)=>{
+    const nom=habitNom(h,annee), done=state[h.id]===1, el=document.createElement('div');
     el.className=`habit-item${done?' done':''}`; el.style.animationDelay=`${i*0.035}s`;
-    el.setAttribute('role','checkbox'); el.setAttribute('aria-checked', done?'true':'false'); el.setAttribute('aria-label', h.name); el.tabIndex=0;
-    el.innerHTML=`<div class="h-emoji">${h.icon}</div><div class="h-body"><div class="h-name">${h.name}</div></div><div class="h-toggle"><svg class="h-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>`;
+    el.setAttribute('role','checkbox'); el.setAttribute('aria-checked', done?'true':'false'); el.setAttribute('aria-label', nom); el.tabIndex=0;
+    el.innerHTML=`<div class="h-emoji">${h.icon}</div><div class="h-body"><div class="h-name">${nom}</div></div><div class="h-toggle"><svg class="h-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>`;
     el.addEventListener('click',(e)=>{
       const r=document.createElement('div'); r.className='ripple';
       const rect=el.getBoundingClientRect(), sz=Math.max(rect.width,rect.height);
@@ -1452,7 +1462,7 @@ function renderHabits() {
 }
 
 function updateProgress() {
-  const total=HABITS.length, done=HABITS.filter(h=>state[h.id]===1).length, pct=done/total;
+  const liste=habitsFor(String(selectedDate.getFullYear())), total=liste.length, done=liste.filter(h=>state[h.id]===1).length, pct=done/total;
   document.getElementById('ringFill').style.strokeDashoffset=175.9*(1-pct);
   document.getElementById('ringNum').textContent=done;
   document.getElementById('progressLabel').textContent=`${done} sur ${total} complétées`;
@@ -1551,17 +1561,37 @@ function sortDateKeys(keys){
   });
 }
 
+/* L'app n'enregistre que les cases touchées. Depuis 2027, une case vide
+   compte donc comme « pas fait », jours sans aucune coche compris. Les
+   années d'avant gardent l'ancien calcul, pour que leurs taux ne bougent
+   pas. Aujourd'hui n'est pas fini : ses cases vides ne comptent pas encore. */
+const VIDE_PAS_FAIT_DES = '2027';
+
+function datesBilan(){
+  const cles = new Set(Object.keys(habitsData.days));
+  const premier = sortDateKeys([...cles].filter(k => yearOfKey(k) >= VIDE_PAS_FAIT_DES))[0];
+  if(premier){
+    const [j,m,a] = premier.split('.').map(Number), fin = new Date();
+    for(let d = new Date(2000+a, m-1, j); d <= fin; d.setDate(d.getDate()+1)) cles.add(toSheetDate(d));
+  }
+  return sortDateKeys([...cles]);
+}
+
+function valeurBilan(h, date){
+  const o = habitsData.days[date] || {}, y = yearOfKey(date);
+  if(h.id in o) return o[h.id]===1 ? 1 : 0;
+  // -1 = non suivi ce jour-là : exclu des calculs.
+  if(y < VIDE_PAS_FAIT_DES || h.archived || (h.jusqua && y > h.jusqua) || date === toSheetDate(new Date())) return -1;
+  return 0;
+}
+
 function loadStats() {
   const all = statsHabits();
-  const dates = sortDateKeys(Object.keys(habitsData.days));
+  const dates = datesBilan();
 
   statsData = {
     habits: all.map(h=>h.col),
-    days: dates.map(d=>{
-      const o = habitsData.days[d] || {};
-      // -1 = non suivi ce jour-là : exclu des calculs, comme une case vide.
-      return { date:d, values: all.map(h => (h.id in o) ? (o[h.id]===1?1:0) : -1) };
-    }),
+    days: dates.map(d => ({ date:d, values: all.map(h => valeurBilan(h, d)) })),
     totalDays: dates.length,
   };
 
@@ -1591,6 +1621,8 @@ function renderStats() {
   if(!annees.includes(statsYear)) statsYear = annees[0] || statsYear;
   const days = statsData.days.filter(d => '20'+d.date.slice(6,8) === statsYear);
 
+  const nbJours = days.filter(d => habitsData.days[d.date]).length;
+
   // Une seule année à la fois. Les précédentes restent accessibles à côté.
   let filtreHTML = '';
   if(annees.length > 1){
@@ -1600,7 +1632,7 @@ function renderStats() {
   }
 
   document.getElementById('statsSub').innerHTML =
-    `<span>${days.length} jour${days.length>1?'s':''} tracké${days.length>1?'s':''}${annees.length>1?'':' en '+statsYear}</span>` + filtreHTML;
+    `<span>${nbJours} jour${nbJours>1?'s':''} tracké${nbJours>1?'s':''}${annees.length>1?'':' en '+statsYear}</span>` + filtreHTML;
 
   let ratesHTML = '<div class="rate-card"><div class="section-label">Taux de réussite</div>';
 
@@ -1609,10 +1641,10 @@ function renderStats() {
     days.forEach(d => { if(d.values[idx]!==-1){ total++; if(d.values[idx]===1) done++; } });
     const pct = total>0 ? Math.round((done/total)*100) : 0;
     const icon = statsHabits().find(h=>h.col===name);
-    return { name, pct, total, emoji: icon?icon.icon:'📌', id: icon?icon.id:'', archived: !!(icon&&icon.archived) };
+    return { name: icon && icon.des2027 ? habitNom(icon, statsYear) : name, pct, total, emoji: icon?icon.icon:'📌', id: icon?icon.id:'', archived: !!(icon&&icon.archived) };
   }).filter(r => r.total > 0);
 
-  const goals = getGoals();
+  const goals = getGoals(statsYear);
   rates.sort((a,b)=>b.pct-a.pct);
 
   rates.forEach(r => {
@@ -1647,7 +1679,8 @@ function renderStats() {
   heatHTML += '<select class="hm-select" id="hmHabit" onchange="renderHeatmap()"><option value="all">Toutes</option>';
   habits.forEach((name, idx) => {
     const icon = statsHabits().find(h=>h.col===name);
-    heatHTML += `<option value="${idx}">${icon?icon.icon+' ':''}${name}</option>`;
+    if(icon && icon.jusqua && statsYear > icon.jusqua) return;
+    heatHTML += `<option value="${idx}">${icon?icon.icon+' ':''}${icon && icon.des2027 ? habitNom(icon, statsYear) : name}</option>`;
   });
   heatHTML += '</select></div><div id="heatmapGrid"></div></div>';
 
@@ -1738,14 +1771,24 @@ function renderHeatmap() {
 // ═══════════════════════════════════════
 // GOALS (inchangé)
 // ═══════════════════════════════════════
-function getGoals() { return habitsData.goals || {}; }
+/* Objectifs d'une année (celle en cours par défaut). Sans objectifs propres,
+   elle hérite de l'année d'avant, complétée par GOALS_DEFAULT. Une année
+   plus ancienne que tout objectif (2025) prend les premiers connus. */
+function getGoals(y = String(new Date().getFullYear())) {
+  if(habitsData.goals[y]) return habitsData.goals[y];
+  const annees = Object.keys(habitsData.goals).sort();
+  const source = annees.filter(a => a < y).pop() || annees[0];
+  const g = { ...(habitsData.goals[source] || {}), ...(GOALS_DEFAULT[y] || {}) };
+  HABITS.forEach(h => { if(h.jusqua && y > h.jusqua) delete g[h.id]; });
+  return g;
+}
 function openGoals() {
   const goals = getGoals(); let html = '';
-  HABITS.forEach(h => {
+  habitsFor(String(new Date().getFullYear())).forEach(h => {
     const val = goals[h.id] !== undefined ? goals[h.id] : '';
     html += `<div class="goal-row">
       <div class="goal-emoji">${h.icon}</div>
-      <div class="goal-name">${h.name}</div>
+      <div class="goal-name">${habitNom(h, String(new Date().getFullYear()))}</div>
       <div class="goal-input-wrap">
         <input class="goal-input" type="number" min="0" max="100" id="goal_${h.id}" value="${val}" placeholder="—">
         <span class="goal-pct">%</span>
@@ -1757,11 +1800,11 @@ function openGoals() {
 }
 function saveGoals() {
   const goals = {};
-  HABITS.forEach(h => {
+  habitsFor(String(new Date().getFullYear())).forEach(h => {
     const val = parseInt(document.getElementById('goal_' + h.id).value);
     if(!isNaN(val) && val >= 0 && val <= 100) goals[h.id] = val;
   });
-  habitsData.goals = goals;
+  habitsData.goals[String(new Date().getFullYear())] = goals;
   saveHabitsData();
   document.getElementById('goalsOverlay').classList.remove('open');
   showSync('Objectifs sauvés ✓', 'success');
