@@ -230,4 +230,4 @@ export async function traiter(req: Request): Promise<Response> {
   }
 }
 
-if (import.meta.main) Deno.serve(traiter);
+if (!Deno.env.get('RAPPEL_TEST')) Deno.serve(traiter);
