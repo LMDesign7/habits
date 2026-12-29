@@ -1200,6 +1200,7 @@
 // ═══════════════════════════════════════
 const HABITS = [
   { id:'reveil',     name:'Réveil 6h30',      icon:'⏰', col:'Réveil 6h30', des2027:'Réveil 7h' },
+  { id:'etirements', name:'Étirements',        icon:'🤸', col:'Étirements', depuis:'2027' },
   { id:'dormir',     name:'Dormir 22h',        icon:'🌙', col:'Dormir 22h', des2027:'Dormir 23h' },
   { id:'nofastfood', name:'No fast food',      icon:'🥗', col:'No fast food' },
   { id:'sport',      name:'Sport',             icon:'💪', col:'Sport' },
@@ -1212,8 +1213,10 @@ const HABITS = [
 ];
 
 /* `jusqua` : dernière année où l'habitude est suivie. Au-delà, elle sort de
-   la liste du jour et du compteur ; les jours déjà cochés ne bougent pas. */
-function habitsFor(y){ return HABITS.filter(h => !h.jusqua || y <= h.jusqua); }
+   la liste du jour et du compteur ; les jours déjà cochés ne bougent pas.
+   `depuis` : première année où elle est suivie. */
+function habitSuivie(h, y){ return (!h.jusqua || y <= h.jusqua) && (!h.depuis || y >= h.depuis); }
+function habitsFor(y){ return HABITS.filter(h => habitSuivie(h, y)); }
 
 /* `des2027` : nouveau nom à partir de 2027 (les horaires visés ont changé).
    Les années d'avant gardent l'ancien, car leurs cases répondaient à lui. */
@@ -1223,7 +1226,7 @@ function habitNom(h, y){ return (h.des2027 && y >= '2027') ? h.des2027 : h.name;
    d'avant, tant que rien n'a été enregistré dans Réglages > Objectifs.
    71 = 5 jours sur 7 · 60 = 4 à 5 jours sur 7 · 85 = un écart par semaine. */
 const GOALS_DEFAULT = {
-  '2027': { reveil:71, dormir:71, travail:90, tracking:90, eau:85, nofastfood:85, sport:60, skincare:71, lecture:71 },
+  '2027': { etirements:80, reveil:71, dormir:71, travail:90, tracking:90, eau:85, nofastfood:85, sport:60, skincare:71, lecture:71 },
 };
 
 /* Habitudes suivies en 2025 puis abandonnées. Leurs données sont
@@ -1606,7 +1609,7 @@ function valeurBilan(h, date){
   const o = habitsData.days[date] || {}, y = yearOfKey(date);
   if(h.id in o) return o[h.id]===1 ? 1 : 0;
   // -1 = non suivi ce jour-là : exclu des calculs.
-  if(y < VIDE_PAS_FAIT_DES || h.archived || (h.jusqua && y > h.jusqua) || date === toSheetDate(new Date())) return -1;
+  if(y < VIDE_PAS_FAIT_DES || h.archived || !habitSuivie(h, y) || date === toSheetDate(new Date())) return -1;
   return 0;
 }
 
@@ -1704,7 +1707,7 @@ function renderStats() {
   heatHTML += '<select class="hm-select" id="hmHabit" onchange="renderHeatmap()"><option value="all">Toutes</option>';
   habits.forEach((name, idx) => {
     const icon = statsHabits().find(h=>h.col===name);
-    if(icon && icon.jusqua && statsYear > icon.jusqua) return;
+    if(icon && !habitSuivie(icon, statsYear)) return;
     heatHTML += `<option value="${idx}">${icon?icon.icon+' ':''}${icon && icon.des2027 ? habitNom(icon, statsYear) : name}</option>`;
   });
   heatHTML += '</select></div><div id="heatmapGrid"></div></div>';
@@ -1804,7 +1807,7 @@ function getGoals(y = String(new Date().getFullYear())) {
   const annees = Object.keys(habitsData.goals).sort();
   const source = annees.filter(a => a < y).pop() || annees[0];
   const g = { ...(habitsData.goals[source] || {}), ...(GOALS_DEFAULT[y] || {}) };
-  HABITS.forEach(h => { if(h.jusqua && y > h.jusqua) delete g[h.id]; });
+  HABITS.forEach(h => { if(!habitSuivie(h, y)) delete g[h.id]; });
   return g;
 }
 function openGoals() {
@@ -1850,7 +1853,7 @@ document.getElementById('goalsOverlay').addEventListener('click', e => {
    coup d'œil si le téléphone affiche bien la dernière version déployée,
    ou une copie en cache — ce qui a coûté une soirée de corrections à
    l'aveugle sur la nav. À incrémenter à chaque déploiement. */
-const APP_VERSION = '10.13 — Rappel de 21h';
+const APP_VERSION = '10.14 — Étirements dès 2027';
 /* Les deux chiffres après la version mesurent le viewport réel :
    « 932/932 » = l'app occupe tout l'écran, « 873/932 » = iOS ampute
    59pt en bas (bug WebKit 301994) et la bande sous la nav vient de là.
