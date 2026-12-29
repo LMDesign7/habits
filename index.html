@@ -1072,11 +1072,36 @@
         <span style="font-size:17px">🍽️</span><span class="cat-name">Objectif repas</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
+      <div class="cat-row" onclick="closeHub();Rappel.ouvrir()">
+        <span style="font-size:17px">🔔</span><span class="cat-name">Rappel de 21h</span>
+        <span id="rappelHub" style="font-size:13px;color:var(--text-mid)"></span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
       <div class="cat-row" onclick="closeHub();openCloud()">
         <span style="font-size:17px">☁️</span><span class="cat-name">Sauvegarde <span class="cloud-dot" id="cloudDotHub"></span></span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Rappel de 21h (rappel.js) -->
+<div class="overlay" id="rappelOverlay">
+  <div class="modal">
+    <div class="modal-bar"></div>
+    <h2>Rappel de 21h</h2>
+    <p class="modal-desc">Touche la notification, Habits s'ouvre sur le jour à remplir.</p>
+    <div class="cloud-state">
+      <span class="cloud-dot" id="rappelDot"></span>
+      <div class="cloud-state-txt">
+        <div class="cloud-state-main" id="rappelMain">—</div>
+        <div class="cloud-state-sub" id="rappelSub" style="white-space:normal"></div>
+      </div>
+    </div>
+    <button class="save-btn" id="rappelActiver" onclick="Rappel.activer()">Activer le rappel</button>
+    <button class="save-btn" id="rappelEssai" onclick="Rappel.essai()">Envoyer un essai</button>
+    <button class="ghost-btn" id="rappelCouper" onclick="Rappel.couper()">Couper le rappel</button>
+    <div class="field-hint" id="rappelInfo" role="status" style="margin-top:14px;text-align:center"></div>
   </div>
 </div>
 
@@ -1825,7 +1850,7 @@ document.getElementById('goalsOverlay').addEventListener('click', e => {
    coup d'œil si le téléphone affiche bien la dernière version déployée,
    ou une copie en cache — ce qui a coûté une soirée de corrections à
    l'aveugle sur la nav. À incrémenter à chaque déploiement. */
-const APP_VERSION = '10.12 — Références';
+const APP_VERSION = '10.13 — Rappel de 21h';
 /* Les deux chiffres après la version mesurent le viewport réel :
    « 932/932 » = l'app occupe tout l'écran, « 873/932 » = iOS ampute
    59pt en bas (bug WebKit 301994) et la bande sous la nav vient de là.
@@ -2182,6 +2207,7 @@ function exportEverything(){
 <script src="/ciqual.js"></script>
 <script src="/repas.js"></script>
 <script src="/outfits.js"></script>
+<script src="/rappel.js"></script>
 
 <!-- ═══════════════════════════════════════════════════════════
      CLOUD-STORE — module partagé, chargé SANS modification.
@@ -2311,6 +2337,20 @@ function watch(store, scope){
 ANNEES.forEach(y => watch(habitYearStores[y], 'habits-' + y));
 watch(window.cloudRepas, 'repas');
 
+/* Appelle la fonction Supabase du rappel de 21h avec la session en cours. */
+window.rappelAppel = async (corps) => {
+  const { data:{ session } } = await authStore.supabase.auth.getSession();
+  const r = await fetch(SUPABASE_URL + '/functions/v1/rappel', {
+    method: 'POST',
+    headers: { 'Content-Type':'application/json', apikey: SUPABASE_ANON_KEY,
+      ...(session ? { Authorization: 'Bearer ' + session.access_token } : {}) },
+    body: JSON.stringify(corps),
+  });
+  const d = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error(d.erreur || 'erreur ' + r.status);
+  return d;
+};
+
 window.cloudLogin = async () => {
   try { await authStore.signInWithGoogle(window.location.origin); }
   catch(e){ window.showSync('Connexion impossible ✗','error'); console.error(e); }
@@ -2417,6 +2457,7 @@ window.buildHistoryYears = () => {
     }
 
     window.finishBoot(true);
+    if(user && window.Rappel) window.Rappel.verifier();
   } catch(e){
     console.error('cloud: démarrage échoué', e);
     window.finishBoot(false);
