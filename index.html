@@ -1561,17 +1561,37 @@ function sortDateKeys(keys){
   });
 }
 
+/* L'app n'enregistre que les cases touchées. Depuis 2027, une case vide
+   compte donc comme « pas fait », jours sans aucune coche compris. Les
+   années d'avant gardent l'ancien calcul, pour que leurs taux ne bougent
+   pas. Aujourd'hui n'est pas fini : ses cases vides ne comptent pas encore. */
+const VIDE_PAS_FAIT_DES = '2027';
+
+function datesBilan(){
+  const cles = new Set(Object.keys(habitsData.days));
+  const premier = sortDateKeys([...cles].filter(k => yearOfKey(k) >= VIDE_PAS_FAIT_DES))[0];
+  if(premier){
+    const [j,m,a] = premier.split('.').map(Number), fin = new Date();
+    for(let d = new Date(2000+a, m-1, j); d <= fin; d.setDate(d.getDate()+1)) cles.add(toSheetDate(d));
+  }
+  return sortDateKeys([...cles]);
+}
+
+function valeurBilan(h, date){
+  const o = habitsData.days[date] || {}, y = yearOfKey(date);
+  if(h.id in o) return o[h.id]===1 ? 1 : 0;
+  // -1 = non suivi ce jour-là : exclu des calculs.
+  if(y < VIDE_PAS_FAIT_DES || h.archived || (h.jusqua && y > h.jusqua) || date === toSheetDate(new Date())) return -1;
+  return 0;
+}
+
 function loadStats() {
   const all = statsHabits();
-  const dates = sortDateKeys(Object.keys(habitsData.days));
+  const dates = datesBilan();
 
   statsData = {
     habits: all.map(h=>h.col),
-    days: dates.map(d=>{
-      const o = habitsData.days[d] || {};
-      // -1 = non suivi ce jour-là : exclu des calculs, comme une case vide.
-      return { date:d, values: all.map(h => (h.id in o) ? (o[h.id]===1?1:0) : -1) };
-    }),
+    days: dates.map(d => ({ date:d, values: all.map(h => valeurBilan(h, d)) })),
     totalDays: dates.length,
   };
 
@@ -1601,6 +1621,8 @@ function renderStats() {
   if(!annees.includes(statsYear)) statsYear = annees[0] || statsYear;
   const days = statsData.days.filter(d => '20'+d.date.slice(6,8) === statsYear);
 
+  const nbJours = days.filter(d => habitsData.days[d.date]).length;
+
   // Une seule année à la fois. Les précédentes restent accessibles à côté.
   let filtreHTML = '';
   if(annees.length > 1){
@@ -1610,7 +1632,7 @@ function renderStats() {
   }
 
   document.getElementById('statsSub').innerHTML =
-    `<span>${days.length} jour${days.length>1?'s':''} tracké${days.length>1?'s':''}${annees.length>1?'':' en '+statsYear}</span>` + filtreHTML;
+    `<span>${nbJours} jour${nbJours>1?'s':''} tracké${nbJours>1?'s':''}${annees.length>1?'':' en '+statsYear}</span>` + filtreHTML;
 
   let ratesHTML = '<div class="rate-card"><div class="section-label">Taux de réussite</div>';
 
